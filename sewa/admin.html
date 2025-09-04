@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin • Registered Users</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background:#f5f7fb; color:#222; }
+    header { background:#222; color:#fff; padding:14px 18px; display:flex; justify-content:space-between; align-items:center; }
+    main { max-width: 900px; margin: 24px auto; background:#fff; border:1px solid #e5e7eb; border-radius:12px; box-shadow:0 6px 20px rgba(0,0,0,0.06); }
+    .toolbar { padding:14px 16px; display:flex; gap:8px; align-items:center; border-bottom:1px solid #eee; }
+    .btn { border:1px solid #ccc; background:#fff; padding:8px 10px; border-radius:8px; cursor:pointer; }
+    .btn.primary { background:#4f46e5; border-color:#4f46e5; color:#fff; }
+    .btn.danger { background:#b91c1c; border-color:#b91c1c; color:#fff; }
+    table { width:100%; border-collapse:collapse; }
+    th, td { padding:12px 14px; border-bottom:1px solid #f0f0f0; text-align:left; font-size:14px; }
+    th { background:#fafafa; font-weight:700; color:#374151; }
+    .muted { color:#6b7280; }
+    .status { font-size:12px; color:#666; padding:8px 16px; }
+    .tokenBox { width:100%; box-sizing:border-box; padding:8px; border:1px solid #ddd; border-radius:6px; }
+    .banner { padding:10px 16px; background:#fffbeb; color:#92400e; font-size:13px; border-bottom:1px solid #f5e6b3; }
+    @media (max-width: 640px){ header { flex-direction: column; gap: 8px; align-items: flex-start; } .toolbar { flex-wrap: wrap; } th, td { font-size: 13px; } }
+  </style>
+  <script>
+    function api(path){ return (window.location.origin ? '' : 'http://localhost:3001') + path; }
+    function getToken(){ try { return localStorage.getItem('sewa_token'); } catch(_) { return null; } }
+    function requireAuth(){ const t = getToken(); if(!t){ window.location.href = '/sewa/login.html'; } }
+    async function loadUsers(){
+      const status = document.getElementById('status');
+      const tbody = document.getElementById('tbody');
+      const token = getToken();
+      if(!token){ window.location.href = '/sewa/login.html'; return; }
+      status.textContent = 'Loading users...';
+      try{
+        const res = await fetch(api('/api/admin/users'), { headers: { Authorization: 'Bearer ' + token } });
+        if(res.status === 401){ localStorage.removeItem('sewa_token'); window.location.href = '/sewa/login.html'; return; }
+        const data = await res.json();
+        tbody.innerHTML = '';
+        (data.users || []).forEach((u, idx) => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `<td>${idx+1}</td><td>${u.phone}</td><td>${u.name || ''}</td><td class="muted">${u.created_at || ''}</td>`;
+          tbody.appendChild(tr);
+        });
+        status.textContent = `Loaded ${ (data.users||[]).length } users.`;
+      }catch(e){
+        status.textContent = 'Failed to load users.';
+      }
+    }
+
+    async function loadReports(){
+      const statusR = document.getElementById('statusR');
+      const tbodyR = document.getElementById('tbodyR');
+      const token = getToken();
+      if(!token){ window.location.href = '/sewa/login.html'; return; }
+      statusR.textContent = 'Loading reports...';
+      try{
+        const res = await fetch(api('/api/admin/reports'), { headers: { Authorization: 'Bearer ' + token } });
+        if(res.status === 401){ localStorage.removeItem('sewa_token'); window.location.href = '/sewa/login.html'; return; }
+        const data = await res.json();
+        tbodyR.innerHTML = '';
+        (data.reports || []).forEach((r, idx) => {
+          const rec = (r.recipients || []).map(x => `${x.target_name||'Unknown'} (${x.target_phone||'N/A'}) [${x.status||'-'}]`).join('\n');
+          const tr = document.createElement('tr');
+          tr.innerHTML = `<td>${idx+1}</td><td>${r.phone}</td><td>${r.incident}</td><td>${r.location_name||''}</td><td class="muted">${r.created_at||''}</td><td><pre style="white-space:pre-wrap;margin:0;">${rec||''}</pre></td>`;
+          tbodyR.appendChild(tr);
+        });
+        statusR.textContent = `Loaded ${ (data.reports||[]).length } reports.`;
+      }catch(e){
+        statusR.textContent = 'Failed to load reports.';
+      }
+    }
+    function logout(){ localStorage.removeItem('sewa_token'); window.location.href = '/sewa/login.html'; }
+    window.addEventListener('DOMContentLoaded', () => { requireAuth(); loadUsers(); loadReports(); });
+  </script>
+  </head>
+<body>
+  <header>
+    <div>SEWA • Admin</div>
+    <div>
+      <a href="/" class="btn">Home</a>
+      <button class="btn danger" onclick="logout()">Logout</button>
+    </div>
+  </header>
+  <div class="banner">This page lists registered users from the built-in SQLite database.</div>
+  <main>
+    <div class="toolbar">
+      <button class="btn primary" onclick="loadUsers()">Refresh</button>
+      <div class="status" id="status"></div>
+    </div>
+    <div style="padding: 0 16px 16px; overflow:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Phone</th>
+            <th>Name</th>
+            <th>Registered At</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="toolbar">
+      <button class="btn primary" onclick="loadReports()">Refresh Reports</button>
+      <div class="status" id="statusR"></div>
+    </div>
+    <div style="padding: 0 16px 16px; overflow:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Reporter Phone</th>
+            <th>Incident</th>
+            <th>Location</th>
+            <th>Time</th>
+            <th>Dispatched To</th>
+          </tr>
+        </thead>
+        <tbody id="tbodyR"></tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>
+
+
