@@ -1,48 +1,81 @@
-// Simple rule-based classifier stub.
-// Returns one of: 'fire', 'veterinary_accident', 'traffic_accident', 'missing_person', 'unknown'
-
 const path = require('path');
+const nodemailer = require('nodemailer');
 
-async function classifyIncident(imagePath) {
-  // TODO: Plug in a real model or API. For now, rule-based via filename hints.
+// Simple rule-based classifier stub
+async function classifyIncident(imagePath, metadata = {}) {
   const basename = path.basename(imagePath).toLowerCase();
-  if (basename.includes('fire')) return 'fire';
-  if (basename.includes('vet') || basename.includes('animal')) return 'veterinary_accident';
-  if (basename.includes('traffic') || basename.includes('crash') || basename.includes('accident')) return 'traffic_accident';
-  if (basename.includes('missing') || basename.includes('lost') || basename.includes('child') || basename.includes('old')) return 'missing_person';
-  return 'unknown';
+  let type = 'unknown';
+
+  if (basename.includes('fire')) type = 'fire';
+  else if (basename.includes('vet') || basename.includes('animal')) type = 'veterinary_accident';
+  else if (basename.includes('traffic') || basename.includes('crash') || basename.includes('accident')) type = 'traffic_accident';
+  else if (basename.includes('missing') || basename.includes('lost') || basename.includes('child') || basename.includes('old')) type = 'missing_person';
+
+  // If unknown, send email with full details + image
+  if (type === 'unknown') {
+    await sendUnknownIncidentEmail(imagePath, metadata);
+  }
+
+  return type;
 }
 
-module.exports = { classifyIncident };
-
-
-// Add Google Cloud Vision API support for image classification
-
-// Assumes @google-cloud/vision is installed and GOOGLE_APPLICATION_CREDENTIALS is set in env
-
-async function classifyIncidentWithGoogle(imagePath) {
-  // Lazy require to avoid import at top
+// Google Cloud Vision API support
+async function classifyIncidentWithGoogle(imagePath, metadata = {}) {
   const vision = require('@google-cloud/vision');
   const client = new vision.ImageAnnotatorClient();
 
-  // Detect labels in the image
   const [result] = await client.labelDetection(imagePath);
   const labels = result.labelAnnotations.map(label => label.description.toLowerCase());
 
-  // Simple mapping from labels to incident types
-  if (labels.some(l => l.includes('fire') || l.includes('flame') || l.includes('smoke'))) {
-    return 'fire';
+  let type = 'unknown';
+  if (labels.some(l => l.includes('fire') || l.includes('flame') || l.includes('smoke'))) type = 'fire';
+  else if (labels.some(l => l.includes('animal') || l.includes('dog') || l.includes('cat') || l.includes('veterinary'))) type = 'veterinary_accident';
+  else if (labels.some(l => l.includes('car accident') || l.includes('traffic') || l.includes('crash') || l.includes('vehicle accident'))) type = 'traffic_accident';
+  else if (labels.some(l => l.includes('missing person') || l.includes('lost') || l.includes('child') || l.includes('elderly'))) type = 'missing_person';
+
+  // If unknown, send email with full details + image
+  if (type === 'unknown') {
+    await sendUnknownIncidentEmail(imagePath, metadata);
   }
-  if (labels.some(l => l.includes('animal')||l.includes|| l.includes('dog') || l.includes('cat') || l.includes('veterinary'))) {
-    return 'veterinary_accident';
-  }
-  if (labels.some(l => l.includes('car accident') || l.includes('traffic') || l.includes('crash') || l.includes('vehicle accident'))) {
-    return 'traffic_accident';
-  }
-  if (labels.some(l => l.includes('missing person') || l.includes('lost') || l.includes('child') || l.includes('elderly'))) {
-    return 'missing_person';
-  }
-  return 'unknown';
+
+  return type;
 }
 
-module.exports.classifyIncidentWithGoogle = classifyIncidentWithGoogle;
+// Email unknown incidents with attachment
+async function sendUnknownIncidentEmail(imagePath, metadata) {
+  const transporter = nodemailer.createTransport({
+    service: 'gmail',
+    auth: {
+      user: process.env.GMAIL_USER, // Your Gmail address
+      pass: process.env.GMAIL_PASS, // App password if 2FA enabled
+    },
+  });
+
+  const { date, time, location, sender, name } = metadata;
+
+  const mailOptions = {
+    from: process.env.GMAIL_USER,
+    to: 'jmanishkumar657@gmail.com', // fixed recipient
+    subject: '🚨 Unknown Incident Detected',
+    text: `An unknown incident was detected.\n\nDetails:\nName: ${name || 'N/A'}\nDate: ${date || 'N/A'}\nTime: ${time || 'N/A'}\nLocation: ${location || 'N/A'}\nSender: ${sender || 'N/A'}\n\nPlease check the attached image.`,
+    attachments: [
+      {
+        filename: path.basename(imagePath),
+        path: imagePath, // attach actual image file
+      },
+    ],
+  };
+
+  try {
+    await transporter.sendMail(mailOptions);
+    console.log('✅ Unknown incident email sent successfully with image.');
+  } catch (err) {
+    console.error('❌ Error sending email:', err);
+  }
+}
+
+module.exports = {
+  classifyIncident,
+  classifyIncidentWithGoogle,
+};
+

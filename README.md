@@ -12,12 +12,23 @@ npm install
 2) Env (`backend/.env`)
 ```
 PORT=3001
+
+# Email Configuration (Required for unclassified incident notifications)
+GMAIL_USER=your-email@gmail.com
+GMAIL_PASS=your-app-password
+ADMIN_EMAIL=admin@yourdomain.com
+
 # Twilio (optional for real SMS)
 TWILIO_ACCOUNT_SID=AC...
 TWILIO_AUTH_TOKEN=...
 TWILIO_FROM=+1...
+
 # Google Places (optional for real nearby lookup)
 GOOGLE_PLACES_API_KEY=AIza...
+
+# Google Cloud Vision API (optional for image classification)
+GOOGLE_APPLICATION_CREDENTIALS=path/to/your/service-account-key.json
+GOOGLE_CLIENT_ID=your-google-client-id
 ```
 
 3) Run
@@ -51,6 +62,20 @@ Open `index.html` in a browser.
 - "'nodemon' is not recognized": run `cd backend && npm install -D nodemon`
 - "Cannot find module 'express'": run `cd backend && npm install`
 - CORS or network errors: ensure backend is running at `http://localhost:3001`
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

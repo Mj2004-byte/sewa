@@ -3,280 +3,146 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login / Register</title>
+    <title>Welcome - Login & Register</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-        
 
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 20px;
-        }
-
-        .container {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(20px);
-            border-radius: 24px;
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
-            width: 100%;
-            max-width: 420px;
             overflow: hidden;
-            position: relative;
         }
 
-        .form-container {
-            padding: 50px 40px;
-            position: relative;
+        /* Splash Screen */
+        .splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 1;
+            transition: opacity 0.8s ease;
         }
 
-        .toggle-container {
+        .splash-screen.fade-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .splash-image {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
+            background-size: 300% 300%;
+            animation: gradientShift 3s ease infinite, pulse 2s ease-in-out infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            font-weight: bold;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Auth Container */
+        .auth-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+            padding: 2rem;
+            width: 100%;
+            max-width: 400px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease 0.5s;
+        }
+
+        .auth-container.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .auth-toggle {
             display: flex;
             background: #f8f9fa;
             border-radius: 12px;
             padding: 4px;
-            margin-bottom: 40px;
+            margin-bottom: 2rem;
             position: relative;
         }
 
-        .toggle-btn {
+        .auth-toggle button {
             flex: 1;
             background: none;
             border: none;
             padding: 12px 20px;
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
             border-radius: 8px;
+            cursor: pointer;
             transition: all 0.3s ease;
-            color: #64748b;
-            position: relative;
+            font-weight: 500;
+            color: #666;
             z-index: 2;
+            position: relative;
         }
 
-        .toggle-btn.active {
+        .auth-toggle button.active {
             color: white;
         }
 
-        .toggle-slider {
+        .auth-toggle::after {
+            content: '';
             position: absolute;
             top: 4px;
             left: 4px;
             width: calc(50% - 4px);
             height: calc(100% - 8px);
-            background: linear-gradient(135deg, #667eea, #764ba2);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             border-radius: 8px;
             transition: transform 0.3s ease;
             z-index: 1;
         }
 
-        .toggle-slider.register {
+        .auth-toggle.register::after {
             transform: translateX(100%);
         }
 
-        h2 {
-            font-size: 28px;
-            font-weight: 700;
-            text-align: center;
-            color: #1e293b;
-            margin-bottom: 8px;
+        .auth-form {
+            display: none;
         }
 
-        .subtitle {
-            text-align: center;
-            color: #64748b;
-            margin-bottom: 40px;
-            font-size: 15px;
-        }
-
-        .form-group {
-            margin-bottom: 24px;
-            position: relative;
-        }
-
-        .form-group label {
+        .auth-form.active {
             display: block;
-            margin-bottom: 8px;
-            color: #374151;
-            font-weight: 500;
-            font-size: 14px;
+            animation: fadeInUp 0.5s ease;
         }
 
-        .form-group input {
-            width: 100%;
-            padding: 16px 20px;
-            border: 2px solid #e5e7eb;
-            border-radius: 12px;
-            font-size: 16px;
-            transition: all 0.3s ease;
-            background: white;
-        }
-
-        .form-group input:focus {
-            outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
-            transform: translateY(-1px);
-        }
-
-        .form-group input::placeholder {
-            color: #9ca3af;
-        }
-
-        .password-toggle {
-            position: absolute;
-            right: 16px;
-            top: 50%;
-            transform: translateY(-50%);
-            background: none;
-            border: none;
-            color: #64748b;
-            cursor: pointer;
-            padding: 4px;
-            font-size: 14px;
-        }
-
-        .password-toggle:hover {
-            color: #374151;
-        }
-
-        .submit-btn {
-            width: 100%;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            color: white;
-            border: none;
-            padding: 16px;
-            border-radius: 12px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .submit-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
-        }
-
-        .submit-btn:active {
-            transform: translateY(0);
-        }
-
-        .form-section {
-            opacity: 1;
-            transform: translateX(0);
-            transition: all 0.4s ease;
-        }
-
-        .form-section.hidden {
-            opacity: 0;
-            transform: translateX(20px);
-            pointer-events: none;
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-        }
-
-        .divider {
-            display: flex;
-            align-items: center;
-            margin: 30px 0;
-        }
-
-        .divider::before,
-        .divider::after {
-            content: '';
-            flex: 1;
-            height: 1px;
-            background: #e5e7eb;
-        }
-
-        .divider span {
-            padding: 0 20px;
-            color: #64748b;
-            font-size: 14px;
-        }
-
-        .social-btn {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            padding: 12px;
-            border: 2px solid #e5e7eb;
-            border-radius: 12px;
-            background: white;
-            color: #374151;
-            text-decoration: none;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            margin-bottom: 12px;
-        }
-
-        .social-btn:hover {
-            border-color: #d1d5db;
-            background: #f9fafb;
-            transform: translateY(-1px);
-        }
-
-        .forgot-password {
-            text-align: center;
-            margin-top: 20px;
-        }
-
-        .forgot-password a {
-            color: #667eea;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 500;
-        }
-
-        .forgot-password a:hover {
-            text-decoration: underline;
-        }
-
-        .checkbox-group {
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            margin-bottom: 24px;
-        }
-
-        .checkbox-group input[type="checkbox"] {
-            width: auto;
-            margin: 0;
-            accent-color: #667eea;
-        }
-
-        .checkbox-group label {
-            font-size: 14px;
-            color: #64748b;
-            line-height: 1.5;
-            margin: 0;
-        }
-
-        .checkbox-group a {
-            color: #667eea;
-            text-decoration: none;
-        }
-
-        .checkbox-group a:hover {
-            text-decoration: underline;
-        }
-
-        @keyframes slideIn {
+        @keyframes fadeInUp {
             from {
                 opacity: 0;
                 transform: translateY(20px);
@@ -287,332 +153,448 @@
             }
         }
 
-        .container {
-            animation: slideIn 0.6s ease-out;
+        .form-group {
+            margin-bottom: 1.5rem;
         }
 
-        @media (max-width: 480px) {
-            .form-container {
-                padding: 40px 30px;
-            }
-            
-            .container {
-                margin: 0 15px;
-            }
-        }
-        @media (max-width: 360px) {
-            h2 { font-size: 22px; }
-            .subtitle { font-size: 13px; }
-            .form-group input { padding: 12px 14px; font-size: 14px; }
-            .submit-btn { padding: 12px; font-size: 14px; }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #333;
         }
 
-        /* Splash screen */
-        .splash-overlay {
-            position: fixed;
-            inset: 0;
-            background: #0b1220;
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e0e6ed;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .google-btn {
+            width: 100%;
+            background: white;
+            border: 2px solid #e0e6ed;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
             display: flex;
             align-items: center;
             justify-content: center;
-            z-index: 9999;
-            transition: opacity 0.4s ease, visibility 0.4s ease;
+            gap: 12px;
+            margin-bottom: 1.5rem;
         }
-        .splash-overlay img {
-            max-width: min(92vw, 540px);
+
+        .google-btn:hover {
+            background: #f8f9fa;
+            border-color: #667eea;
+        }
+
+        .google-icon {
+            width: 20px;
+            height: 20px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path fill="%23FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"/><path fill="%23FF3D00" d="m6.306 14.691 6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/><path fill="%234CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238A11.91 11.91 0 0 1 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/><path fill="%231976D2" d="M43.611 20.083H42V20H24v8h11.303a12.04 12.04 0 0 1-4.087 5.571l.003-.002 6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/></svg>') no-repeat center;
+            background-size: contain;
+        }
+
+        .divider {
+            text-align: center;
+            margin: 1.5rem 0;
+            position: relative;
+            color: #666;
+        }
+
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #e0e6ed;
+        }
+
+        .divider span {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 0 1rem;
+        }
+
+        .submit-btn {
             width: 100%;
-            height: auto;
-            border-radius: 16px;
-            box-shadow: 0 25px 50px rgba(0,0,0,0.35);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
-        .splash-overlay.hide {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .forgot-password {
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .forgot-password a {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .forgot-password a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 480px) {
+            .auth-container {
+                margin: 1rem;
+                padding: 1.5rem;
+            }
+            
+            .splash-image {
+                width: 250px;
+                height: 250px;
+                font-size: 2.5rem;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="splash-overlay" id="splash" aria-label="SEWA intro image" role="img">
-        <img src="public/image/Elevating Vision_ Manish Kumar Jha.png" alt="SEWA introduction" />
+    <!-- Splash Screen -->
+    <div class="splash-screen" id="splashScreen">
+        <div class="splash-image">
+            ✨ Welcome
+        </div>
     </div>
 
-    <div class="container" >
-        <div class="form-container">
-            <h3 >SEWA</h3>
-            <div class="toggle-container">
-                <button class="toggle-btn active" id="loginBtn">Login</button>
-                <button class="toggle-btn" id="registerBtn">Register</button>
-                <div class="toggle-slider" id="toggleSlider"></div>
+    <!-- Authentication Container -->
+    <div class="auth-container" id="authContainer">
+        <!-- Toggle Buttons -->
+        <div class="auth-toggle" id="authToggle">
+            <button id="loginToggle" class="active">Login</button>
+            <button id="registerToggle">Register</button>
             </div>
 
             <!-- Login Form -->
-            <div class="form-section" id="loginSection">
-                <h2>Welcome Back</h2>
-                <p class="subtitle">Sign in to your account</p>
-                
-                <form id="loginForm">
+        <div class="auth-form active" id="loginForm">
+            <div id="googleSignInButton"></div>
+            
+            <div class="divider">
+                <span>or</span>
+            </div>
+
+            <form onsubmit="handleLogin(event)">
                     <div class="form-group">
-                        <label for="loginPhone">Phone</label>
-                        <input type="tel" id="loginPhone" placeholder="Enter your phone (+91... or digits)" required>
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required>
                     </div>
                     
                     <div class="form-group">
-                        <label for="loginOtp">OTP</label>
-                        <div style="display:flex; gap:8px; align-items:center;">
-                            <input type="text" id="loginOtp" placeholder="Enter 6-digit OTP" inputmode="numeric" pattern="\\d{6}">
-                            <button type="button" class="submit-btn" style="width:auto;padding:10px 12px;" id="loginRequestOtp">Get OTP</button>
-                            <button type="button" class="btn" id="loginFillOtp" style="border:1px solid #ccc;background:#fff;padding:10px;border-radius:8px;">Auto-Fill</button>
-                        </div>
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required>
                     </div>
                     
-                    <button type="submit" class="submit-btn">Verify & Sign In</button>
+                <button type="submit" class="submit-btn">Sign In</button>
                 </form>
 
                 <div class="forgot-password">
-                    <a href="#" onclick="alert('Password reset functionality would be implemented here')">Forgot your password?</a>
+                <a href="#" onclick="handleForgotPassword()">Forgot your password?</a>
                 </div>
-
-                <div class="divider">
-                    <span>or continue with</span>
-                </div>
-
-                <a href="#" class="social-btn" onclick="alert('Google sign-in would be implemented here')">
-                    <svg width="20" height="20" viewBox="0 0 24 24">
-                        <path fill="#4285f4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                        <path fill="#34a853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                        <path fill="#fbbc05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
-                        <path fill="#ea4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
-                    </svg>
-                    Continue with Google
-                </a>
             </div>
 
             <!-- Register Form -->
-            <div class="form-section hidden" id="registerSection">
-                <h2>Create Account</h2>
-                <p class="subtitle">Join us today</p>
-                
-                <form id="registerForm">
+        <div class="auth-form" id="registerForm">
+            <div id="googleSignInButtonRegister"></div>
+            
+            <div class="divider">
+                <span>or</span>
+            </div>
+
+            <form onsubmit="handleRegister(event)">
                     <div class="form-group">
                         <label for="registerName">Full Name</label>
-                        <input type="text" id="registerName" placeholder="Enter your full name" required>
+                    <input type="text" id="registerName" required>
                     </div>
                     
                     <div class="form-group">
-                        <label for="registerPhone">Phone</label>
-                        <input type="tel" id="registerPhone" placeholder="Enter your phone (+91... or digits)" required>
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" required>
                     </div>
                     
                     <div class="form-group">
-                        <label for="registerOtp">OTP</label>
-                        <div style="display:flex; gap:8px; align-items:center;">
-                            <input type="text" id="registerOtp" placeholder="Enter 6-digit OTP" inputmode="numeric" pattern="\\d{6}">
-                            <button type="button" class="submit-btn" style="width:auto;padding:10px 12px;" id="registerRequestOtp">Get OTP</button>
-                            <button type="button" class="btn" id="registerFillOtp" style="border:1px solid #ccc;background:#fff;padding:10px;border-radius:8px;">Auto-Fill</button>
-                        </div>
+                    <label for="registerPassword">Password</label>
+                    <input type="password" id="registerPassword" required minlength="6">
                     </div>
 
-                    <div class="checkbox-group">
-                        <input type="checkbox" id="termsCheckbox" required>
-                        <label for="termsCheckbox">
-                            I agree to the <a href="#" onclick="alert('Terms of Service would be shown here')">Terms of Service</a> and 
-                            <a href="#" onclick="alert('Privacy Policy would be shown here')">Privacy Policy</a>
-                        </label>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" required minlength="6">
                     </div>
                     
-                    <button type="submit" class="submit-btn">Verify & Create Account</button>
-                    
+                <button type="submit" class="submit-btn">Create Account</button>
                 </form>
-
-                <div class="divider">
-                    <span>or continue with</span>
-                </div>
-
-                <a href="#" class="social-btn" onclick="alert('Google sign-up would be implemented here')">
-                    <svg width="20" height="20" viewBox="0 0 24 24">
-                        <path fill="#4285f4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-                        <path fill="#34a853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-                        <path fill="#fbbc05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
-                        <path fill="#ea4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
-                    </svg>
-                    Continue with Google
-                </a>
-                
-            </div>
         </div>
     </div>
 
     <script>
-        const loginBtn = document.getElementById('loginBtn');
-        const registerBtn = document.getElementById('registerBtn');
-        const toggleSlider = document.getElementById('toggleSlider');
-        const loginSection = document.getElementById('loginSection');
-        const registerSection = document.getElementById('registerSection');
-
-        loginBtn.addEventListener('click', () => {
-            if (!loginBtn.classList.contains('active')) {
-                loginBtn.classList.add('active');
-                registerBtn.classList.remove('active');
-                toggleSlider.classList.remove('register');
-                
-                loginSection.classList.remove('hidden');
-                registerSection.classList.add('hidden');
-            }
-        });
-
-        registerBtn.addEventListener('click', () => {
-            if (!registerBtn.classList.contains('active')) {
-                registerBtn.classList.add('active');
-                loginBtn.classList.remove('active');
-                toggleSlider.classList.add('register');
-                
-                registerSection.classList.remove('hidden');
-                loginSection.classList.add('hidden');
-            }
-        });
-
-        function togglePassword(inputId) {
-            const input = document.getElementById(inputId);
-            const button = input.nextElementSibling;
+        // Splash screen logic
+        document.addEventListener('DOMContentLoaded', function() {
+            const splashScreen = document.getElementById('splashScreen');
+            const authContainer = document.getElementById('authContainer');
             
-            if (input.type === 'password') {
-                input.type = 'text';
-                button.textContent = '🙈';
-            } else {
-                input.type = 'password';
-                button.textContent = '👁️';
-            }
-        }
-
-        // Form submission handlers
-        const API = (p) => {
-            try {
-                const port = window.location && window.location.port;
-                const sameBackend = port === '3001';
-                return (sameBackend ? '' : 'http://localhost:3001') + p;
-            } catch (_) {
-                return 'http://localhost:3001' + p;
-            }
-        };
-
-        function normalizePhone(raw){
-            const digits = String(raw||'').replace(/[^0-9+]/g,'');
-            if (/^\+\d{10,15}$/.test(digits)) return digits; // already E.164-ish
-            const justDigits = digits.replace(/\D/g,'');
-            if (justDigits.length === 10) return '+91' + justDigits; // default India
-            return '+' + justDigits;
-        }
-
-        // OTP login
-        document.getElementById('loginRequestOtp').addEventListener('click', async function(){
-            const phone = normalizePhone(document.getElementById('loginPhone').value);
-            if(!/^\+\d{10,15}$/.test(phone)){ alert('Please enter a valid phone number'); return; }
-            try{
-                console.log('Requesting OTP for:', phone);
-                const res = await fetch(API('/api/auth/request-otp'), { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ phone, purpose:'login' }) });
-                console.log('Response status:', res.status);
-                const data = await res.json();
-                console.log('Response data:', data);
-                if(!res.ok) throw new Error(data.error||'otp_failed');
-                alert('OTP sent to ' + (data.sentTo||phone));
-            }catch(e){ 
-                console.error('OTP error:', e);
-                alert('Failed to send OTP: ' + (e && e.message ? e.message : 'unknown_error')); 
-            }
-        });
-        document.getElementById('loginForm').addEventListener('submit', async function(e) {
-            e.preventDefault();
-            const phone = normalizePhone(document.getElementById('loginPhone').value);
-            if(!/^\+\d{10,15}$/.test(phone)){ alert('Please enter a valid phone number'); return; }
-            const code = document.getElementById('loginOtp').value;
-            try {
-                const res = await fetch(API('/api/auth/verify-otp'), {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ phone, code })
-                });
-                const data = await res.json();
-                if (!res.ok) throw new Error(data.error || 'login_failed');
-                localStorage.setItem('sewa_token', data.token);
-                window.location.href = '/';
-            } catch (err) {
-                alert('OTP verification failed');
-            }
-        });
-
-        // Dev auto-fill OTP buttons
-        async function autofillOtp(phoneInputId, otpInputId){
-            try{
-                const phone = document.getElementById(phoneInputId).value;
-                const res = await fetch(API(`/api/dev/latest-otp?phone=${encodeURIComponent(phone)}`));
-                const data = await res.json();
-                if(!res.ok) throw new Error(data.error||'no_otp');
-                document.getElementById(otpInputId).value = data.code || '';
-            }catch(_){ alert('No OTP found (only works in dev).'); }
-        }
-        document.getElementById('loginFillOtp').addEventListener('click', ()=>autofillOtp('loginPhone','loginOtp'));
-        document.getElementById('registerFillOtp').addEventListener('click', ()=>autofillOtp('registerPhone','registerOtp'));
-
-        // OTP registration
-        document.getElementById('registerRequestOtp').addEventListener('click', async function(){
-            const phone = normalizePhone(document.getElementById('registerPhone').value);
-            if(!/^\+\d{10,15}$/.test(phone)){ alert('Please enter a valid phone number'); return; }
-            try{
-                console.log('Requesting OTP for:', phone);
-                const res = await fetch(API('/api/auth/request-otp'), { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ phone, purpose:'register' }) });
-                console.log('Response status:', res.status);
-                const data = await res.json();
-                console.log('Response data:', data);
-                if(!res.ok) throw new Error(data.error||'otp_failed');
-                alert('OTP sent to ' + (data.sentTo||phone));
-            }catch(e){ 
-                console.error('OTP error:', e);
-                alert('Failed to send OTP: ' + (e && e.message ? e.message : 'unknown_error')); 
-            }
-        });
-        document.getElementById('registerForm').addEventListener('submit', async function(e) {
-            e.preventDefault();
-            const name = document.getElementById('registerName').value;
-            const phone = normalizePhone(document.getElementById('registerPhone').value);
-            if(!/^\+\d{10,15}$/.test(phone)){ alert('Please enter a valid phone number'); return; }
-            const code = document.getElementById('registerOtp').value;
-            const termsAccepted = document.getElementById('termsCheckbox').checked;
-            if (!termsAccepted) { alert('Please accept the terms of service.'); return; }
-            try {
-                const res = await fetch(API('/api/auth/verify-otp'), {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ name, phone, code })
-                });
-                const data = await res.json();
-                if (!res.ok) throw new Error(data.error || 'register_failed');
-                localStorage.setItem('sewa_token', data.token);
-                window.location.href = '/';
-            } catch (err) {
-                alert('OTP verification failed');
-            }
-        });
-
-        // Add subtle animations on input focus
-        document.querySelectorAll('input').forEach(input => {
-            input.addEventListener('focus', function() {
-                this.parentElement.style.transform = 'scale(1.02)';
-            });
-            
-            input.addEventListener('blur', function() {
-                this.parentElement.style.transform = 'scale(1)';
-            });
-        });
-        
-        // Splash: show for 2 seconds, then fade out
-        window.addEventListener('load', function() {
-            const splash = document.getElementById('splash');
-            setTimeout(function() {
-                splash.classList.add('hide');
+            // Show auth container after 2 seconds
+            setTimeout(() => {
+                splashScreen.classList.add('fade-out');
+                authContainer.classList.add('show');
             }, 2000);
         });
+
+        // Toggle between login and register
+        const loginToggle = document.getElementById('loginToggle');
+        const registerToggle = document.getElementById('registerToggle');
+        const authToggle = document.getElementById('authToggle');
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+
+        loginToggle.addEventListener('click', () => {
+            loginToggle.classList.add('active');
+            registerToggle.classList.remove('active');
+            authToggle.classList.remove('register');
+            loginForm.classList.add('active');
+            registerForm.classList.remove('active');
+        });
+
+        registerToggle.addEventListener('click', () => {
+            registerToggle.classList.add('active');
+            loginToggle.classList.remove('active');
+            authToggle.classList.add('register');
+            registerForm.classList.add('active');
+            loginForm.classList.remove('active');
+        });
+
+        // Form handlers
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (file && file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const splashImage = document.getElementById('splashImage');
+                    const defaultText = splashImage.querySelector('.default-text');
+                    
+                    // Create and add image
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    img.alt = 'Splash Image';
+                    
+                    // Hide default text and add image
+                    defaultText.style.display = 'none';
+                    splashImage.classList.add('has-image');
+                    splashImage.appendChild(img);
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        async function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            try {
+                const response = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok && data.success) {
+                    // Store token and redirect
+                    localStorage.setItem('sewa_token', data.token);
+                    window.location.href = '/index.html';
+            } else {
+                    alert(data.message || 'Login failed. Please check your credentials.');
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                alert('Network error. Please try again.');
+            }
+        }
+
+        async function handleRegister(event) {
+            event.preventDefault();
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/auth/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ name, email, password })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok && data.success) {
+                    // Store token and redirect
+                    localStorage.setItem('sewa_token', data.token);
+                    window.location.href = '/index.html';
+                } else {
+                    alert(data.message || 'Registration failed. Please try again.');
+                }
+            } catch (error) {
+                console.error('Registration error:', error);
+                alert('Network error. Please try again.');
+            }
+        }
+
+        // Google Sign-In implementation
+        let googleClientId = null;
         
+        // Load Google Identity Services
+        function loadGoogleScript() {
+            return new Promise((resolve, reject) => {
+                if (window.google) {
+                    resolve();
+                    return;
+                }
+                
+                const script = document.createElement('script');
+                script.src = 'https://accounts.google.com/gsi/client';
+                script.onload = resolve;
+                script.onerror = reject;
+                document.head.appendChild(script);
+            });
+        }
+        
+        // Initialize Google Sign-In
+        async function initializeGoogleSignIn() {
+            try {
+                await loadGoogleScript();
+                
+                // Get client ID from backend
+                const response = await fetch('/api/auth/google/client-id');
+                const data = await response.json();
+                googleClientId = data.clientId;
+                
+                if (!googleClientId) {
+                    console.error('Google Client ID not configured');
+                    return;
+                }
+                
+                // Initialize Google Identity Services
+                google.accounts.id.initialize({
+                    client_id: googleClientId,
+                    callback: handleGoogleCallback
+                });
+                
+                // Render the buttons for both login and register forms
+                google.accounts.id.renderButton(
+                    document.getElementById('googleSignInButton'),
+                    {
+                        theme: 'outline',
+                        size: 'large',
+                        width: '100%',
+                        text: 'continue_with'
+                    }
+                );
+                
+                google.accounts.id.renderButton(
+                    document.getElementById('googleSignInButtonRegister'),
+                    {
+                        theme: 'outline',
+                        size: 'large',
+                        width: '100%',
+                        text: 'sign_up_with'
+                    }
+                );
+                
+            } catch (error) {
+                console.error('Failed to initialize Google Sign-In:', error);
+            }
+        }
+        
+        // Handle Google Sign-In callback
+        async function handleGoogleCallback(response) {
+            try {
+                const backendResponse = await fetch('/api/auth/google', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ credential: response.credential })
+                });
+                
+                const data = await backendResponse.json();
+                
+                if (backendResponse.ok && data.success) {
+                    // Store token and redirect
+                    localStorage.setItem('sewa_token', data.token);
+                    window.location.href = '/index.html';
+                } else {
+                    alert(data.message || 'Google Sign-In failed. Please try again.');
+                }
+            } catch (error) {
+                console.error('Google Sign-In error:', error);
+                alert('Network error during Google Sign-In. Please try again.');
+            }
+        }
+        
+        function handleGoogleSignIn() {
+            // This will be called by the Google button
+            console.log('Google Sign-In button clicked');
+        }
+        
+        // Initialize Google Sign-In when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeGoogleSignIn();
+        });
+
+        function handleForgotPassword() {
+            const email = prompt('Enter your email address to reset password:');
+            if (email) {
+                alert(`Password reset link would be sent to: ${email}`);
+                console.log('Password reset for:', email);
+            }
+        }
     </script>
 </body>
 </html>
