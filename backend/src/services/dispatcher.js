@@ -1,14 +1,19 @@
 // Dispatch alerts to appropriate services. Uses Twilio if configured; otherwise logs.
 const axios = require('axios');
+const twilio = require('twilio');
 
 const TWILIO_ACCOUNT_SID = process.env.TWILIO_ACCOUNT_SID;
 const TWILIO_AUTH_TOKEN = process.env.TWILIO_AUTH_TOKEN;
 const TWILIO_FROM = process.env.TWILIO_FROM;
 const TWILIO_MESSAGING_SERVICE_SID = process.env.TWILIO_MESSAGING_SERVICE_SID;
+const TWILIO_NUMBER = process.env.TWILIO_NUMBER;
 // WhatsApp via Twilio Sandbox or approved sender
 const TWILIO_WHATSAPP_FROM = process.env.TWILIO_WHATSAPP_FROM || 'whatsapp:+14155238886';
 // Fallback WhatsApp recipient for unspecified incidents
 const TWILIO_WHATSAPP_TO_FALLBACK = process.env.TWILIO_WHATSAPP_TO_FALLBACK || '';
+
+// Initialize Twilio client for voice calls
+const client = twilio(TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN);
 
 async function sendSms(to, body) {
   const hasTwilioCreds = !!(TWILIO_ACCOUNT_SID && TWILIO_AUTH_TOKEN);
@@ -58,13 +63,105 @@ async function sendWhatsApp(to, body) {
   return data;
 }
 
+// Voice call for emergency services
+async function callEmergencyService(phoneNumber, incidentType, imageDetails = {}) {
+  console.log("📞 Calling emergency service:", phoneNumber, "for incident:", incidentType);
+
+  if (!TWILIO_NUMBER) {
+    console.error("❌ Twilio 'from' number is undefined!");
+    return { success: false, error: 'No Twilio number configured' };
+  }
+
+  if (!phoneNumber) {
+    console.error("❌ Emergency service phone number is undefined!");
+    return { success: false, error: 'No phone number provided' };
+  }
+
+  try {
+    const location = imageDetails.location || 'Unknown Location';
+    const reporter = imageDetails.reporter || 'Unknown Reporter';
+    const timestamp = imageDetails.timestamp || 'Unknown Time';
+    const imageFile = imageDetails.imagePath ? require('path').basename(imageDetails.imagePath) : 'Image Attached';
+    
+    // Create incident-specific message
+    let incidentDescription = '';
+    switch (incidentType) {
+      case 'fire':
+        incidentDescription = 'Fire emergency';
+        break;
+      case 'veterinary_accident':
+        incidentDescription = 'Animal emergency';
+        break;
+      case 'traffic_accident':
+        incidentDescription = 'Traffic accident';
+        break;
+      case 'pothole':
+        incidentDescription = 'Pothole report';
+        break;
+      case 'garbage':
+        incidentDescription = 'Garbage/Waste report';
+        break;
+      case 'sewage':
+        incidentDescription = 'Sewage/Water issue report';
+        break;
+      default:
+        incidentDescription = 'Emergency incident';
+    }
+    
+    const twiml = `<?xml version="1.0" encoding="UTF-8"?>
+<Response>
+  <Say voice="alice" language="en-US" rate="0.8">
+    SEWA Emergency Alert. This is an automated call from the SEWA emergency response system.
+  </Say>
+  <Pause length="3"/>
+  <Say voice="alice" language="en-US" rate="0.8">
+    ${incidentDescription} has been reported at ${location}.
+  </Say>
+  <Pause length="3"/>
+  <Say voice="alice" language="en-US" rate="0.8">
+    Reporter phone number: ${reporter}.
+  </Say>
+  <Pause length="3"/>
+  <Say voice="alice" language="en-US" rate="0.8">
+    Time of incident: ${timestamp}.
+  </Say>
+  <Pause length="3"/>
+  <Say voice="alice" language="en-US" rate="0.8">
+    Image file: ${imageFile}.
+  </Say>
+  <Pause length="3"/>
+  <Say voice="alice" language="en-US" rate="0.8">
+    Please check your email immediately for the complete image and detailed information.
+  </Say>
+  <Pause length="3"/>
+  <Say voice="alice" language="en-US" rate="0.8">
+    This is an automated alert. Goodbye.
+  </Say>
+</Response>`;
+    
+    const call = await client.calls.create({
+      twiml: twiml,
+      to: phoneNumber,
+      from: TWILIO_NUMBER,
+      statusCallback: `${process.env.BASE_URL || 'http://localhost:3001'}/call-status`,
+      statusCallbackEvent: ['initiated', 'ringing', 'answered', 'completed']
+    });
+    console.log("📞 Emergency call started, SID:", call.sid);
+    console.log("📞 Calling:", phoneNumber, "for", incidentType);
+    return { success: true, callSid: call.sid };
+  } catch (err) {
+    console.error("❌ Emergency call failed:", err.message);
+    return { success: false, error: err.message };
+  }
+}
+
 function buildMessage({ incident, locationName, phone, timestamp }) {
   return `Emergency Report\nType: ${incident}\nLocation: ${locationName}\nReporter: ${phone}\nTime: ${timestamp}`;
 }
 
 function getTargetsForIncident(incident, nearby) {
   const targets = [];
-  const { police = [], hospitals = [], fireStations = [], electricity = [], veterinary = [], oldAgeHomes = [] } = nearby || {};
+  const { police = [], hospitals = [], fireStations = [], electricity = [], veterinary = [], municipality = [] } = nearby || {};
 
   switch (incident) {
     case 'fire':
@@ -76,8 +173,14 @@ function getTargetsForIncident(incident, nearby) {
     case 'traffic_accident':
       targets.push(...police, ...hospitals);
       break;
-    case 'missing_person':
-      targets.push(...police, ...oldAgeHomes);
+    case 'pothole':
+      targets.push(...municipality, ...police);
+      break;
+    case 'garbage':
+      targets.push(...municipality, ...police);
+      break;
+    case 'sewage':
+      targets.push(...municipality, ...police);
       break;
     default:
       targets.push(...police);
@@ -90,12 +193,33 @@ async function dispatchAlerts({ incident, locationName, phone, timestamp, imageP
   const targets = getTargetsForIncident(incident, nearby);
   const results = [];
   const validTargets = targets.filter(t => t && t.phone);
+  
+  // Image details for voice calls
+  const imageDetails = {
+    location: locationName,
+    reporter: phone,
+    timestamp: timestamp,
+    imagePath: imagePath
+  };
+  
   for (const target of validTargets) {
     try {
-      const res = await sendSms(target.phone, message);
-      results.push({ target, status: 'sent', res });
+      // Send SMS
+      const smsRes = await sendSms(target.phone, message);
+      results.push({ target, type: 'sms', status: 'sent', res: smsRes });
+      
+      // Also make voice call for classified incidents
+      if (incident && incident !== 'unknown' && incident !== 'unclassified') {
+        console.log(`📞 Making voice call to ${target.name || 'Emergency Service'} for ${incident}`);
+        const callRes = await callEmergencyService(target.phone, incident, imageDetails);
+        if (callRes.success) {
+          results.push({ target, type: 'call', status: 'sent', callSid: callRes.callSid });
+        } else {
+          results.push({ target, type: 'call', status: 'failed', error: callRes.error });
+        }
+      }
     } catch (err) {
-      results.push({ target, status: 'failed', error: err.message });
+      results.push({ target, type: 'sms', status: 'failed', error: err.message });
     }
   }
   // WhatsApp fallback for unspecified/unclassified incidents or when no targets resolved
@@ -126,6 +250,6 @@ async function dispatchAlerts({ incident, locationName, phone, timestamp, imageP
   return { message, count: results.length, results };
 }
 
-module.exports = { dispatchAlerts, sendSms, sendWhatsApp };
+module.exports = { dispatchAlerts, sendSms, sendWhatsApp, callEmergencyService };
 
 

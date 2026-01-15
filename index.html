@@ -4,212 +4,227 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sewa - Community Support</title>
+  <!-- Bootstrap Icons CDN -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <style>
-    /* Splash Screen Styles */
-    .splash-screen {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100vh;
-      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      z-index: 10000;
-      opacity: 1;
-      transition: opacity 0.8s ease-out;
+    /* CSS Variables for Design System */
+    :root {
+      --primary-color: #667eea;
+      --secondary-color: #764ba2;
+      --accent-color: #ff6b35;
+      --success-color: #28a745;
+      --warning-color: #ffc107;
+      --danger-color: #dc3545;
+      --info-color: #17a2b8;
+      --light-color: #f8f9fa;
+      --dark-color: #343a40;
+      --white: #ffffff;
+      --gray-100: #f8f9fa;
+      --gray-200: #e9ecef;
+      --gray-300: #dee2e6;
+      --gray-400: #ced4da;
+      --gray-500: #adb5bd;
+      --gray-600: #6c757d;
+      --gray-700: #495057;
+      --gray-800: #343a40;
+      --gray-900: #212529;
+      
+      --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-size-xs: 0.75rem;
+      --font-size-sm: 0.875rem;
+      --font-size-base: 1rem;
+      --font-size-lg: 1.125rem;
+      --font-size-xl: 1.25rem;
+      --font-size-2xl: 1.5rem;
+      --font-size-3xl: 1.875rem;
+      --font-size-4xl: 2.25rem;
+      
+      --border-radius: 0.5rem;
+      --border-radius-lg: 0.75rem;
+      --border-radius-xl: 1rem;
+      --border-radius-2xl: 1.5rem;
+      
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
-    .splash-screen.fade-out {
-      opacity: 0;
-      pointer-events: none;
-    }
+    /* Import Google Fonts */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
-    .splash-logo {
-      font-size: 4rem;
-      font-weight: bold;
-      color: white;
-      text-shadow: 0 4px 20px rgba(0,0,0,0.3);
-      animation: logoGlow 2s ease-in-out;
-      margin-bottom: 20px;
-    }
-
-    .splash-tagline {
-      font-size: 1.2rem;
-      color: rgba(255,255,255,0.9);
-      text-align: center;
-      font-weight: 300;
-      letter-spacing: 1px;
-      animation: fadeInUp 1.5s ease-out 0.3s both;
-    }
-
-    .splash-founder {
-      font-size: 0.9rem;
-      color: rgba(255,255,255,0.7);
-      margin-top: 15px;
-      font-style: italic;
-      animation: fadeInUp 1.8s ease-out 0.6s both;
-    }
-
-    .loading-dots {
-      display: flex;
-      gap: 8px;
-      margin-top: 30px;
-    }
-
-    .loading-dot {
-      width: 12px;
-      height: 12px;
-      background: rgba(255,255,255,0.6);
-      border-radius: 50%;
-      animation: loadingBounce 1.4s ease-in-out infinite both;
-    }
-
-    .loading-dot:nth-child(2) {
-      animation-delay: 0.2s;
-    }
-
-    .loading-dot:nth-child(3) {
-      animation-delay: 0.4s;
-    }
-
-    @keyframes logoGlow {
-      0% {
-        transform: scale(0.8);
-        opacity: 0;
-        text-shadow: 0 4px 20px rgba(255,255,255,0.5);
-      }
-      50% {
-        transform: scale(1.05);
-        text-shadow: 0 8px 30px rgba(255,255,255,0.8);
-      }
-      100% {
-        transform: scale(1);
-        opacity: 1;
-        text-shadow: 0 4px 20px rgba(0,0,0,0.3);
-      }
-    }
-
-    @keyframes fadeInUp {
-      0% {
-        transform: translateY(30px);
-        opacity: 0;
-      }
-      100% {
-        transform: translateY(0);
-        opacity: 1;
-      }
-    }
-
-    @keyframes loadingBounce {
-      0%, 80%, 100% {
-        transform: scale(0.8);
-        opacity: 0.5;
-      }
-      40% {
-        transform: scale(1.2);
-        opacity: 1;
-      }
-    }
-
-    /* Main content initially hidden */
+    /* Main content styles */
     .main-content {
-      opacity: 0;
-      transition: opacity 0.8s ease-in;
-    }
-
-    .main-content.show {
       opacity: 1;
     }
 
     /* Rest of your original styles */
     body {
       margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f7f7f7;
-      color: #333;
+      font-family: var(--font-family);
+      color: var(--gray-800);
+      line-height: 1.6;
+      min-height: 100vh;
     }
 
     /* ---------- Header ---------- */
     .top-header {
-      background: #222;
-      padding: 15px 20px;
+      background: linear-gradient(135deg, var(--gray-900) 0%, var(--gray-800) 100%);
+      padding: 1.5rem 2rem;
       text-align: center;
-      color: white;
+      color: var(--white);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .top-header .logo {
+      font-size: var(--font-size-3xl);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
     }
 
     nav.nav-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: #444;
-      padding: 10px 20px;
-      color: white;
+      background: var(--white);
+      padding: 1rem 2rem;
+      color: var(--gray-800);
       flex-wrap: wrap;
+      box-shadow: var(--shadow-md);
+      border-bottom: 1px solid var(--gray-200);
     }
 
     .nav-left {
       display: flex;
       align-items: center;
-      gap: 15px;
+      gap: 1.5rem;
     }
 
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 2rem;
     }
     @media (max-width: 640px) {
-      nav.nav-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+      nav.nav-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
       .nav-right { width: 100%; justify-content: space-around; }
     }
 
     .nav-right a {
       text-decoration: none;
-      color: white;
-      font-weight: bold;
-      transition: 0.3s;
+      color: var(--gray-700);
+      font-weight: 600;
+      font-size: var(--font-size-sm);
+      padding: 0.5rem 1rem;
+      border-radius: var(--border-radius);
+      transition: var(--transition);
+      position: relative;
     }
 
     .nav-right a:hover {
-      color: #ffcc00;
+      color: var(--primary-color);
+      background: var(--gray-100);
+      transform: translateY(-1px);
+    }
+
+    .nav-right a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: var(--primary-color);
+      transition: var(--transition);
+      transform: translateX(-50%);
+    }
+
+    .nav-right a:hover::after {
+      width: 80%;
     }
 
     /* ---------- Icons ---------- */
     .user-icon, .location-icon {
-      font-size: 30px;
+      font-size: 1.5rem;
       cursor: pointer;
-      transition: 0.3s;
+      transition: var(--transition);
+      padding: 0.75rem;
+      border-radius: 50%;
+      background: var(--gray-100);
+      color: var(--gray-600);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .user-icon:hover, .location-icon:hover {
       transform: scale(1.1);
-      color: #ffcc00;
+      color: var(--primary-color);
+      background: var(--primary-color);
+      color: var(--white);
+      box-shadow: var(--shadow-md);
     }
 
     /* ---------- Slideshows ---------- */
     .slideshow, .ad-slideshow {
       position: relative;
-      max-width: 90%;
-      margin: 20px auto;
-      border-radius: 10px;
+      max-width: 1200px;
+      margin: 2rem auto;
+      border-radius: var(--border-radius-2xl);
       overflow: hidden;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      box-shadow: var(--shadow-xl);
+      border: 1px solid var(--gray-200);
     }
 
     .slideshow {
-      height: 350px;
+      height: 400px;
     }
-    @media (max-width: 640px) { .slideshow { height: 220px; } }
+    @media (max-width: 640px) { .slideshow { height: 250px; margin: 1rem auto; } }
 
     .ad-slideshow {
-      height: 150px;
-      border: 2px solid #ccc;
+      height: 180px;
+      border: 2px solid var(--gray-200);
+      max-width: 800px;
     }
-    @media (max-width: 640px) { .ad-slideshow { height: 110px; } }
+    @media (max-width: 640px) { 
+      .ad-slideshow { height: 120px; margin: 1rem auto; } 
+      .awareness-slide {
+        padding: 1rem;
+      }
+      .awareness-slide h3 {
+        font-size: 1.2rem;
+      }
+      .awareness-slide p {
+        font-size: 0.9rem;
+      }
+      .slide-icon {
+        font-size: 2rem;
+      }
+      
+      /* Issue slides mobile responsiveness */
+      .issue-slide {
+        padding: 1.5rem;
+      }
+      .issue-slide h2 {
+        font-size: 1.5rem;
+      }
+      .issue-slide p {
+        font-size: 1rem;
+      }
+      .issue-slide ul {
+        font-size: 0.9rem;
+      }
+      .issue-slide .slide-icon {
+        font-size: 3rem;
+      }
+    }
 
     .slideshow img, .ad-slideshow img {
       width: 100%;
@@ -224,150 +239,433 @@
       opacity: 1;
     }
 
-    /* ---------- Camera Section ---------- */
-    .box {
-      border: 2px solid #ddd;
-      padding: 20px;
-      max-width: 400px;
-      margin: 30px auto;
-      border-radius: 10px;
-      background: #fff;
-      text-align: center;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-    }
-    @media (max-width: 420px) { .box { margin: 16px auto; padding: 14px; } }
-
-    .camera-icon {
-      font-size: 60px;
-      cursor: pointer;
-      transition: 0.3s;
+    /* Issue slides styling */
+    .issue-slide {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: opacity 0.5s ease-in-out;
+      opacity: 0;
+      position: absolute;
+      top: 0;
+      left: 0;
+      box-shadow: var(--shadow-lg);
     }
 
-    .camera-icon:hover {
-      color: #ff6600;
-      transform: scale(1.1);
+    .issue-slide.active {
+      opacity: 1;
     }
 
-    #preview {
-      margin-top: 20px;
-      display: none;
-      text-align: center;
-      background: #f8f9fa;
-      border: 2px solid #007bff;
-      border-radius: 12px;
-      padding: 20px;
-      box-shadow: 0 4px 12px rgba(0,123,255,0.15);
+    .issue-slide h2 {
+      font-weight: 700;
+      margin: 0;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
     }
 
-    #preview img {
-      max-width: 100%;
-      max-height: 400px;
-      border-radius: 10px;
-      border: 2px solid #007bff;
-      margin-bottom: 15px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-      transition: transform 0.3s ease;
+    .issue-slide p {
+      margin: 0;
+      max-width: 90%;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.3);
     }
 
-    #preview img:hover {
-      transform: scale(1.02);
+    .issue-slide ul {
+      list-style: none;
+      padding: 0;
     }
 
-    @media (max-width: 420px) { 
-      #preview img { 
-        max-width: 100%; 
-        max-height: 300px;
-      } 
-      #preview {
-        padding: 15px;
-        margin-top: 15px;
+    .issue-slide li {
+      margin: 0.5rem 0;
+      padding: 0.25rem 0;
+      font-weight: 500;
+    }
+
+    .issue-slide .slide-icon {
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.05);
       }
     }
 
+    /* Awareness slides styling */
+    .awareness-slide {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: opacity 0.5s ease-in-out;
+      opacity: 0;
+      position: absolute;
+      top: 0;
+      left: 0;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .awareness-slide.active {
+      opacity: 1;
+    }
+
+    .awareness-slide h3 {
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .awareness-slide p {
+      margin: 0;
+      max-width: 90%;
+    }
+
+    .slide-icon {
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+      }
+      40% {
+        transform: translateY(-10px);
+      }
+      60% {
+        transform: translateY(-5px);
+      }
+    }
+
+    /* ---------- Camera Section ---------- */
+    .box {
+      border: 2px solid var(--gray-200);
+      padding: 2rem;
+      max-width: 500px;
+      margin: 3rem auto;
+      border-radius: var(--border-radius-2xl);
+      background: var(--white);
+      text-align: center;
+      box-shadow: var(--shadow-xl);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    }
+
+    @media (max-width: 420px) { 
+      .box { 
+        margin: 1.5rem auto; 
+        padding: 1.5rem; 
+        max-width: 90%;
+      } 
+    }
+
+    .camera-icon {
+      font-size: 4rem;
+      cursor: pointer;
+      transition: var(--transition);
+      padding: 1rem;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gray-100), var(--gray-200));
+      color: var(--gray-600);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .camera-icon:hover {
+      color: var(--accent-color);
+      transform: scale(1.1) rotate(5deg);
+      background: linear-gradient(135deg, var(--accent-color), #ff8c42);
+      color: var(--white);
+      box-shadow: var(--shadow-lg);
+    }
+
+    #preview {
+      margin-top: 2rem;
+      display: none;
+      text-align: center;
+      background: linear-gradient(135deg, var(--gray-50), var(--white));
+      border: 2px solid var(--primary-color);
+      border-radius: var(--border-radius-2xl);
+      padding: 2rem;
+      box-shadow: var(--shadow-xl);
+      position: relative;
+      overflow: hidden;
+      min-height: 400px;
+    }
+
+    #preview::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    }
+
+    /* Image styling is now handled by .image-container img */
+
+    .image-container, .media-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 300px;
+      background: var(--gray-50);
+      border-radius: var(--border-radius-xl);
+      border: 2px solid var(--primary-color);
+      margin-bottom: 1.5rem;
+      overflow: hidden;
+    }
+
+    .image-container img, .media-container img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: var(--border-radius-lg);
+      transition: var(--transition);
+    }
+
+    .image-container:hover img, .media-container:hover img {
+      transform: scale(1.02);
+    }
+
+    .media-container video {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: var(--border-radius-lg);
+      transition: var(--transition);
+    }
+
+    .media-container:hover video {
+      transform: scale(1.02);
+    }
+
+    @media (max-width: 420px) {
+      .image-container, .media-container {
+        height: 250px;
+      }
+    }
+
+    @media (max-width: 420px) { 
+      #preview {
+        padding: 1.5rem;
+        margin-top: 1.5rem;
+        min-height: 350px;
+      }
+    }
+
+    /* Modern Form Inputs */
+    input[type="tel"], input[type="text"] {
+      width: 100%;
+      padding: 0.875rem 1rem;
+      border: 2px solid var(--gray-300);
+      border-radius: var(--border-radius-lg);
+      font-size: var(--font-size-base);
+      font-family: var(--font-family);
+      transition: var(--transition);
+      background: var(--white);
+      margin-top: 0.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    input[type="tel"]:focus, input[type="text"]:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+      transform: translateY(-1px);
+    }
+
+    input[type="tel"]:valid, input[type="text"]:valid {
+      border-color: var(--success-color);
+    }
+
+    input[type="tel"]:invalid:not(:placeholder-shown), input[type="text"]:invalid:not(:placeholder-shown) {
+      border-color: var(--danger-color);
+    }
+
+    .form-help {
+      margin-top: 0.5rem;
+      font-size: var(--font-size-sm);
+      color: var(--gray-600);
+      text-align: left;
+      line-height: 1.4;
+    }
+
+    .form-help.success {
+      color: var(--success-color);
+    }
+
+    .form-help.error {
+      color: var(--danger-color);
+    }
+
     .preview-header {
-      background: #007bff;
-      color: white;
-      padding: 10px;
-      border-radius: 8px 8px 0 0;
-      margin: -20px -20px 15px -20px;
-      font-weight: bold;
-      font-size: 16px;
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      color: var(--white);
+      padding: 1rem;
+      border-radius: var(--border-radius-xl) var(--border-radius-xl) 0 0;
+      margin: -2rem -2rem 1.5rem -2rem;
+      font-weight: 700;
+      font-size: var(--font-size-lg);
+      text-align: center;
+      box-shadow: var(--shadow-md);
     }
 
     .preview-actions {
-      margin-top: 15px;
+      margin-top: 1.5rem;
       display: flex;
-      gap: 10px;
+      gap: 1rem;
       justify-content: center;
       flex-wrap: wrap;
     }
 
     .preview-btn {
-      padding: 8px 16px;
+      padding: 0.875rem 1.5rem;
       border: none;
-      border-radius: 6px;
+      border-radius: var(--border-radius-lg);
       cursor: pointer;
-      font-size: 14px;
-      font-weight: bold;
-      transition: all 0.3s ease;
+      font-size: var(--font-size-sm);
+      font-weight: 600;
+      font-family: var(--font-family);
+      transition: var(--transition);
+      text-transform: uppercase;
+      letter-spacing: 0.025em;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .preview-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .preview-btn:hover::before {
+      left: 100%;
     }
 
     .preview-btn.primary {
-      background: #28a745;
-      color: white;
+      background: linear-gradient(135deg, var(--success-color), #20c997);
+      color: var(--white);
     }
 
     .preview-btn.primary:hover {
-      background: #218838;
-      transform: translateY(-1px);
+      background: linear-gradient(135deg, #218838, #1e7e34);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
     }
 
     .preview-btn.secondary {
-      background: #6c757d;
-      color: white;
+      background: linear-gradient(135deg, var(--gray-600), var(--gray-700));
+      color: var(--white);
     }
 
     .preview-btn.secondary:hover {
-      background: #5a6268;
-      transform: translateY(-1px);
+      background: linear-gradient(135deg, #5a6268, #495057);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
     }
 
     .info {
-      background: #f7f7f7;
-      padding: 10px;
-      border-radius: 8px;
-      font-size: 14px;
+      background: linear-gradient(135deg, var(--gray-50), var(--white));
+      padding: 1.25rem;
+      border-radius: var(--border-radius-lg);
+      font-size: var(--font-size-sm);
       text-align: left;
+      border: 1px solid var(--gray-200);
+      box-shadow: var(--shadow-sm);
+      line-height: 1.6;
     }
 
     /* ---------- Location Output ---------- */
     #locationOutput {
-      margin: 20px auto;
-      padding: 15px;
+      margin: 2rem auto;
+      padding: 1.5rem;
       display: none;
-      background: #fff;
-      border: 2px solid #ccc;
-      border-radius: 10px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-      max-width: 400px;
-      font-size: 14px;
+      background: var(--white);
+      border: 2px solid var(--gray-300);
+      border-radius: var(--border-radius-xl);
+      box-shadow: var(--shadow-lg);
+      max-width: 500px;
+      font-size: var(--font-size-sm);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
     }
 
-    /* ---------- Flip Cards ---------- */
+    #locationOutput::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--info-color), var(--primary-color));
+    }
+
+    /* ---------- Section Headings ---------- */
     h2 {
       text-align: center;
-      margin-top: 30px;
-      color: #222;
+      margin: 3rem 0 2rem 0;
+      color: var(--gray-800);
+      font-size: var(--font-size-3xl);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      position: relative;
+    }
+
+    h2::after {
+      content: '';
+      position: absolute;
+      bottom: -0.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+      border-radius: 2px;
     }
 
     .image-row {
       display: flex;
       justify-content: center;
-      gap: 20px;
-      margin: 20px;
+      gap: 2rem;
+      margin: 2rem;
       flex-wrap: wrap;
     }
-    @media (max-width: 640px) { .image-row { gap: 12px; margin: 12px; } }
+    @media (max-width: 640px) { 
+      .image-row { 
+        gap: 1rem; 
+        margin: 1rem; 
+      } 
+    }
     
     .story-btn {
       padding: 10px 14px;
@@ -446,10 +744,15 @@
     
     .flip-card {
       background: transparent;
-      width: 150px;
-      height: 200px;
+      width: 180px;
+      height: 240px;
       perspective: 1000px;
       cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .flip-card:hover {
+      transform: translateY(-4px);
     }
 
     .flip-card-inner {
@@ -457,7 +760,7 @@
       width: 100%;
       height: 100%;
       text-align: center;
-      transition: transform 0.6s;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
       transform-style: preserve-3d;
     }
 
@@ -470,86 +773,201 @@
       width: 100%;
       height: 100%;
       backface-visibility: hidden;
-      border-radius: 10px;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      border-radius: var(--border-radius-xl);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--gray-200);
     }
 
     .flip-card-front img {
       width: 100%;
       height: 100%;
-      border-radius: 10px;
+      border-radius: var(--border-radius-xl);
       object-fit: cover;
+      transition: var(--transition);
+    }
+
+    .flip-card-front:hover img {
+      transform: scale(1.05);
     }
 
     .flip-card-back {
-      background: #007bff;
-      color: white;
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      color: var(--white);
       transform: rotateY(180deg);
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 10px;
-      font-size: 14px;
-      border-radius: 10px;
+      padding: 1.5rem;
+      font-size: var(--font-size-sm);
+      border-radius: var(--border-radius-xl);
+      text-align: center;
+      line-height: 1.5;
+      font-weight: 500;
     }
 
     /* ---------- User Info ---------- */
     .info-box {
-      display: none;
-      margin-top: 20px;
-      background: #fff;
-      padding: 15px;
-      border-radius: 8px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-      width: 300px;
-      margin-left: auto;
-      margin-right: auto;
+      display: block;
+      margin: 1rem auto;
+      background: var(--white);
+      padding: 1.5rem;
+      border-radius: var(--border-radius-xl);
+      box-shadow: var(--shadow-lg);
+      max-width: 450px;
       text-align: left;
+      border: 1px solid var(--gray-200);
+      position: relative;
+      overflow: hidden;
+      z-index: 1000;
     }
 
-    .info-box p {
-      margin: 8px 0;
-      font-size: 14px;
+    .info-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--info-color), var(--primary-color));
+    }
+
+    .user-profile-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--gray-200);
+    }
+
+    .user-avatar {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 1.5rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .user-basic-info h3 {
+      margin: 0 0 0.25rem 0;
+      font-size: var(--font-size-lg);
+      font-weight: 700;
+      color: var(--gray-900);
+    }
+
+    .user-basic-info p {
+      margin: 0;
+      font-size: var(--font-size-sm);
+      color: var(--gray-600);
+    }
+
+    .user-details {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .user-details p {
+      margin: 0;
+      font-size: var(--font-size-sm);
+      color: var(--gray-700);
+      line-height: 1.5;
+      padding: 0.5rem;
+      background: var(--gray-50);
+      border-radius: var(--border-radius);
+      border-left: 3px solid var(--primary-color);
+    }
+
+    .user-details p b {
+      color: var(--gray-900);
+      font-weight: 600;
     }
 
     /* ---------- Message Box ---------- */
     .message-box {
-      background: #fff;
-      max-width: 80%;
-      margin: 40px auto;
-      padding: 20px;
-      border: 2px solid #ddd;
-      border-radius: 20px;
+      background: var(--white);
+      max-width: 800px;
+      margin: 3rem auto;
+      padding: 2.5rem;
+      border: 2px solid var(--gray-200);
+      border-radius: var(--border-radius-2xl);
       text-align: center;
-      font-size: 16px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      font-size: var(--font-size-lg);
+      box-shadow: var(--shadow-xl);
+      position: relative;
+      overflow: hidden;
+      line-height: 1.7;
+    }
+
+    .message-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
     }
 
     /* ---------- Footer ---------- */
     footer {
-      background: #222;
-      color: white;
-      padding: 30px 10px;
+      background: linear-gradient(135deg, var(--gray-900) 0%, var(--gray-800) 100%);
+      color: var(--white);
+      padding: 3rem 2rem;
       text-align: center;
-      margin-top: 40px;
+      margin-top: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    }
+
+    footer h3 {
+      font-size: var(--font-size-2xl);
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      color: var(--white);
     }
 
     .social-icons {
       display: flex;
       justify-content: center;
-      gap: 20px;
-      margin: 15px 0;
+      gap: 2rem;
+      margin: 2rem 0;
     }
 
     .social-icons a {
-      color: white;
-      font-size: 24px;
-      transition: 0.3s;
+      color: var(--white);
+      font-size: 1.5rem;
+      transition: var(--transition);
+      padding: 0.75rem;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 3rem;
+      height: 3rem;
     }
 
     .social-icons a:hover {
-      color: #ff6600;
-      transform: scale(1.2);
+      color: var(--accent-color);
+      transform: scale(1.1) translateY(-2px);
+      background: rgba(255, 107, 53, 0.2);
+      box-shadow: var(--shadow-lg);
     }
     
     /* Screen-reader only utility */
@@ -596,6 +1014,8 @@
       margin: 0 0 10px;
     }
 
+    
+
     /* Overlay background */
     .overlay {
       display: none;
@@ -611,24 +1031,42 @@
     .gallery {
       display: flex;
       justify-content: center;
-      gap: 20px;
-      margin-top: 50px;
+      gap: 2rem;
+      margin: 3rem 0;
       flex-wrap: wrap;
+      padding: 0 2rem;
     }
 
     .gallery img {
-      width: 150px;
-      height: 150px;
+      width: 180px;
+      height: 180px;
       border-radius: 50%;
       object-fit: cover;
       cursor: pointer;
-      transition: transform 0.2s;
-      will-change: transform; /* Optimize for animations */
-      backface-visibility: hidden; /* Improve rendering performance */
+      transition: var(--transition);
+      will-change: transform;
+      backface-visibility: hidden;
+      border: 4px solid var(--white);
+      box-shadow: var(--shadow-lg);
     }
 
     .gallery img:hover {
-      transform: scale(1.1);
+      transform: scale(1.1) translateY(-4px);
+      box-shadow: var(--shadow-xl);
+      border-color: var(--primary-color);
+    }
+
+    @media (max-width: 640px) {
+      .gallery {
+        gap: 1rem;
+        margin: 2rem 0;
+        padding: 0 1rem;
+      }
+      
+      .gallery img {
+        width: 140px;
+        height: 140px;
+      }
     }
 
     .loading-message {
@@ -763,6 +1201,7 @@
       text-align: left;
       position: relative;
     }
+    
 
     .modal-content h2 {
       margin-top: 0;
@@ -776,36 +1215,335 @@
       cursor: pointer;
     }
 
-    /* Responsive splash screen */
-    @media (max-width: 768px) {
-      .splash-logo {
-        font-size: 3rem;
+    /* ---------- Safety Tracking Styles ---------- */
+    .safety-button-container {
+      text-align: center;
+      margin: 2rem 0;
+    }
+
+    .safety-main-btn {
+      background: linear-gradient(135deg, var(--danger-color), #c82333);
+      color: var(--white);
+      border: none;
+      padding: 1.5rem 3rem;
+      border-radius: var(--border-radius-2xl);
+      font-size: var(--font-size-xl);
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: var(--shadow-lg);
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .safety-main-btn:hover {
+      background: linear-gradient(135deg, #c82333, #a71e2a);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-xl);
+    }
+
+    .safety-section {
+      background: linear-gradient(135deg, var(--gray-50), var(--white));
+      padding: 3rem 2rem;
+      margin: 3rem 0;
+      border-radius: var(--border-radius-2xl);
+      box-shadow: var(--shadow-xl);
+      border: 1px solid var(--gray-200);
+      animation: slideDown 0.3s ease-out;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
       }
-      
-      .splash-tagline {
-        font-size: 1rem;
-        padding: 0 20px;
-      }
-      
-      .splash-founder {
-        font-size: 0.8rem;
+      to {
+        opacity: 1;
+        transform: translateY(0);
       }
     }
+
+    .safety-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .safety-form {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: var(--border-radius-xl);
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 2rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      color: var(--gray-800);
+      margin-bottom: 0.5rem;
+      font-size: var(--font-size-sm);
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 0.875rem 1rem;
+      border: 2px solid var(--gray-300);
+      border-radius: var(--border-radius-lg);
+      font-size: var(--font-size-base);
+      font-family: var(--font-family);
+      transition: var(--transition);
+      background: var(--white);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+      transform: translateY(-1px);
+    }
+
+    .safety-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+
+    .safety-btn {
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: var(--border-radius-lg);
+      cursor: pointer;
+      font-size: var(--font-size-base);
+      font-weight: 600;
+      font-family: var(--font-family);
+      transition: var(--transition);
+      text-transform: uppercase;
+      letter-spacing: 0.025em;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .safety-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .safety-btn:hover::before {
+      left: 100%;
+    }
+
+    .safety-btn.start-tracking {
+      background: linear-gradient(135deg, var(--success-color), #20c997);
+      color: var(--white);
+    }
+
+    .safety-btn.start-tracking:hover {
+      background: linear-gradient(135deg, #218838, #1e7e34);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .safety-btn.stop-tracking {
+      background: linear-gradient(135deg, var(--danger-color), #c82333);
+      color: var(--white);
+    }
+
+    .safety-btn.stop-tracking:hover {
+      background: linear-gradient(135deg, #c82333, #a71e2a);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .safety-btn.cancel-tracking {
+      background: linear-gradient(135deg, var(--gray-600), var(--gray-700));
+      color: var(--white);
+    }
+
+    .safety-btn.cancel-tracking:hover {
+      background: linear-gradient(135deg, #5a6268, #495057);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .suggestions-container {
+      position: relative;
+      margin-top: 0.5rem;
+    }
+
+    .suggestion-item {
+      background: var(--white);
+      border: 1px solid var(--gray-300);
+      border-top: none;
+      padding: 0.75rem 1rem;
+      cursor: pointer;
+      transition: var(--transition);
+      font-size: var(--font-size-sm);
+    }
+
+    .suggestion-item:hover {
+      background: var(--gray-50);
+      border-color: var(--primary-color);
+    }
+
+    .suggestion-item:first-child {
+      border-top: 1px solid var(--gray-300);
+      border-radius: var(--border-radius) var(--border-radius) 0 0;
+    }
+
+    .suggestion-item:last-child {
+      border-radius: 0 0 var(--border-radius) var(--border-radius);
+    }
+
+    .suggestion-item.selected {
+      background: var(--primary-color);
+      color: var(--white);
+    }
+
+    .safety-status {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: var(--border-radius-xl);
+      box-shadow: var(--shadow-lg);
+      border: 2px solid var(--success-color);
+    }
+
+    .status-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--gray-200);
+    }
+
+    .status-header h3 {
+      margin: 0;
+      color: var(--gray-800);
+      font-size: var(--font-size-xl);
+    }
+
+    .status-indicator {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--success-color);
+      font-weight: 600;
+    }
+
+    .pulse-dot {
+      width: 12px;
+      height: 12px;
+      background: var(--success-color);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      50% {
+        transform: scale(1.2);
+        opacity: 0.7;
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .tracking-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .info-item {
+      padding: 1rem;
+      background: var(--gray-50);
+      border-radius: var(--border-radius);
+      border-left: 4px solid var(--primary-color);
+    }
+
+    .info-item strong {
+      color: var(--gray-800);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .info-item span {
+      color: var(--gray-600);
+    }
+
+    .map-container {
+      background: var(--gray-100);
+      border-radius: var(--border-radius-lg);
+      overflow: hidden;
+      border: 2px solid var(--gray-200);
+    }
+
+    #map {
+      width: 100%;
+      height: 300px;
+    }
+
+    @media (max-width: 640px) {
+      .safety-section {
+        padding: 2rem 1rem;
+        margin: 2rem 0;
+      }
+      
+      .safety-form {
+        padding: 1.5rem;
+      }
+      
+      .safety-actions {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .safety-btn {
+        width: 100%;
+        max-width: 300px;
+      }
+      
+      .tracking-info {
+        grid-template-columns: 1fr;
+      }
+      
+      .status-header {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+      }
+    }
+
   </style>
 </head>
 <body>
-  <!-- Splash Screen -->
-  <div class="splash-screen" id="splashScreen">
-    <div class="splash-logo">SE<span style="color: #ff6b35;">वा</span></div>
-    <div class="splash-tagline">Connecting Communities Through Service</div>
-    <div class="splash-founder">Founded by Manish Kumar Jha</div>
-    <div class="loading-dots">
-      <div class="loading-dot"></div>
-      <div class="loading-dot"></div>
-      <div class="loading-dot"></div>
-    </div>
-  </div>
-
   <!-- Main Content -->
   <div class="main-content" id="mainContent">
     <!-- Top Header -->
@@ -816,62 +1554,366 @@
     <!-- Navbar -->
     <nav class="nav-header">
       <div class="nav-left">
-        <div class="user-icon" onclick="fetchAndToggleUserInfo()">👤</div>
-        <div class="location-icon" id="getLocation">📍</div>
+        <div class="user-icon" id="userIcon" onclick="fetchAndToggleUserInfo()">
+          <i class="fas fa-user"></i>
+        </div>
+        <button onclick="testUserInfo()" style="background: var(--primary-color); color: white; border: none; padding: 0.5rem; border-radius: 0.5rem; margin-left: 0.5rem; cursor: pointer;">Test User Info</button>
+        <div class="location-icon" id="getLocation"><i class="bi bi-geo-alt-fill"></i></div>
       </div>
       <div class="nav-right">
+        <a href="#raise issue">Raise issue</a>
         <a href="#aboutus">About Us</a>
         <a href="#heroes">Our Heroes</a>
         <a href="#partners">Partners</a>
-        <a href="/sewa/login.html" id="loginLink" style="display: none;">Login</a>
+        <button class="logout-btn" onclick="logout()" style="background: var(--danger-color); color: white; border: none; padding: 0.5rem 1rem; border-radius: var(--border-radius); cursor: pointer; font-weight: 600;">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
       </div>
     </nav>
 
     <!-- User Info (populated after fetch) -->
     <div class="info-box" id="userInfo">
-      <p id="userName"><b>Name:</b> —</p>
-      <p id="userPhone"><b>Phone:</b> —</p>
-      <p id="userAddress"><b>Address:</b> —</p>
-      <p id="userEmail"><b>Email:</b> —</p>
+      <div class="user-profile-header">
+        <div class="user-avatar">
+          <i class="fas fa-user"></i>
+        </div>
+        <div class="user-basic-info">
+          <h3 id="userName">Test User</h3>
+          <p id="userPhone">+91 9876543210</p>
+        </div>
+        <button onclick="document.getElementById('userInfo').style.display='none'" style="margin-left: auto; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--gray-500);">&times;</button>
+      </div>
+      <div class="user-details">
+        <p id="userEmail"><b>Email:</b> test@example.com</p>
+        <p id="userAddress"><b>Address:</b> Test Address</p>
+        <p id="userJoinDate"><b>Member since:</b> January 1, 2024</p>
+      </div>
     </div>
 
     <!-- Location Output -->
     <div id="locationOutput">Address will appear here...</div>
 
+    <!-- Safety Tracking Button -->
+    <div class="safety-button-container">
+      <button class="safety-main-btn" id="safetyMainBtn" onclick="toggleSafetyForm()">
+        <i class="fas fa-shield-alt"></i> Safety Tracking
+      </button>
+    </div>
+
+    <!-- Safety Tracking Section -->
+    <div class="safety-section" id="safetySection" style="display: none;">
+      <h2>🛡️ Safety Tracking</h2>
+      <div class="safety-container">
+        <div class="safety-form">
+          <div class="form-group">
+            <label for="destinationInput">📍 Destination Location</label>
+            <input type="text" id="destinationInput" placeholder="Search for destination on Google Maps">
+            <div class="form-help">Type destination name and select from Google Maps suggestions</div>
+            <div id="destinationSuggestions" class="suggestions-container"></div>
+          </div>
+          
+          <div class="form-group">
+            <label for="altPhoneInput">📞 Alternative Phone Number</label>
+            <input type="tel" id="altPhoneInput" placeholder="Enter alternative contact number">
+            <div class="form-help">Emergency contact number for safety calls</div>
+          </div>
+          
+          <div class="form-group">
+            <label for="accountType">🔐 Account Type</label>
+            <select id="accountType">
+              <option value="">Select account type</option>
+              <option value="google">Google Account</option>
+              <option value="apple">Apple ID</option>
+              <option value="samsung">Samsung Account</option>
+            </select>
+            <div class="form-help">Your primary account for location services</div>
+          </div>
+          
+          <div class="form-group">
+            <label for="accountId">🆔 Account ID/Email</label>
+            <input type="text" id="accountId" placeholder="Enter your account ID or email">
+            <div class="form-help">Your account identifier (email, username, etc.)</div>
+          </div>
+          
+          <div class="form-group">
+            <label for="estimatedTime">⏱️ Estimated Travel Time (minutes)</label>
+            <input type="number" id="estimatedTime" placeholder="Auto-calculated" min="1" max="300">
+            <div class="form-help">Automatically calculated based on destination and current location. You can also enter manually if needed.</div>
+            <div style="margin-top: 0.5rem;">
+              <button type="button" onclick="recalculateTravelTime()" style="padding: 0.5rem 1rem; background: var(--primary-color); color: white; border: none; border-radius: 0.5rem; cursor: pointer;">
+                🔄 Recalculate Time
+              </button>
+            </div>
+          </div>
+          
+          <div class="safety-actions">
+            <button class="safety-btn start-tracking" id="startTrackingBtn" onclick="startSafetyTracking()">
+              <i class="fas fa-play"></i> Start Safety Tracking
+            </button>
+            <button class="safety-btn stop-tracking" id="stopTrackingBtn" onclick="stopSafetyTracking()" style="display: none;">
+              <i class="fas fa-stop"></i> Stop Tracking
+            </button>
+            <button class="safety-btn cancel-tracking" id="cancelTrackingBtn" onclick="toggleSafetyForm()">
+              <i class="fas fa-times"></i> Cancel
+            </button>
+          </div>
+        </div>
+        
+        <div class="safety-status" id="safetyStatus" style="display: none;">
+          <div class="status-header">
+            <h3>🛡️ Safety Tracking Active</h3>
+            <div class="status-indicator">
+              <div class="pulse-dot"></div>
+              <span>Live Tracking</span>
+            </div>
+          </div>
+          
+          <div class="tracking-info">
+            <div class="info-item">
+              <strong>Destination:</strong> <span id="currentDestination">-</span>
+            </div>
+            <div class="info-item">
+              <strong>Started:</strong> <span id="trackingStartTime">-</span>
+            </div>
+            <div class="info-item">
+              <strong>ETA:</strong> <span id="trackingETA">-</span>
+            </div>
+            <div class="info-item">
+              <strong>Current Location:</strong> <span id="currentLocation">Getting location...</span>
+            </div>
+            <div class="info-item">
+              <strong>Status:</strong> <span id="trackingStatus">In Progress</span>
+            </div>
+            <div class="info-item">
+              <strong>Account Type:</strong> <span id="trackingAccountType">-</span>
+            </div>
+            <div class="info-item">
+              <strong>Latitude:</strong> <span id="trackingLatitude">-</span>
+            </div>
+            <div class="info-item">
+              <strong>Longitude:</strong> <span id="trackingLongitude">-</span>
+            </div>
+          </div>
+          
+          <div class="map-container" id="mapContainer">
+            <div id="map" style="height: 300px; border-radius: 10px; margin-top: 1rem;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Main Slideshow -->
     <div class="slideshow" aria-label="Main promotions">
-      <img src="sewa/public/image/Gemini_Generated_Image_5c0hrl5c0hrl5c0h.png" class="active" alt="Slide 1">
-      <img src="sewa/public/image/Gemini_Generated_Image_px2bmcpx2bmcpx2b.png" alt="Slide 2">
-      <img src="sewa/public/image/Gemini_Generated_Image_wyzm29wyzm29wyzm.png" alt="Slide 3">
+      <!-- Fire Emergency -->
+      <div class="issue-slide active" style="background: linear-gradient(135deg, #ff6b35, #f7931e); color: white; padding: 2rem; text-align: center; border-radius: var(--border-radius-xl);">
+        <div class="slide-icon" style="font-size: 4rem; margin-bottom: 1rem;">🔥</div>
+        <h2 style="margin-bottom: 1rem; font-size: 2rem;">Fire Emergencies</h2>
+        <p style="margin-bottom: 1rem; font-size: 1.1rem; line-height: 1.6;">
+          Report fire incidents instantly! Our system automatically alerts:
+        </p>
+        <ul style="text-align: left; max-width: 400px; margin: 0 auto; font-size: 1rem;">
+          <li>🚒 Fire stations</li>
+          <li>🚔 Police department</li>
+          <li>🏥 Hospitals</li>
+          <li>⚡ Electricity department</li>
+        </ul>
+        <div style="font-size: 1rem; margin-top: 1rem; font-weight: 600;">Get immediate help with voice calls & SMS alerts!</div>
+      </div>
+
+      <!-- Traffic Accidents -->
+      <div class="issue-slide" style="background: linear-gradient(135deg, #dc3545, #c82333); color: white; padding: 2rem; text-align: center; border-radius: var(--border-radius-xl);">
+        <div class="slide-icon" style="font-size: 4rem; margin-bottom: 1rem;">🚗💥</div>
+        <h2 style="margin-bottom: 1rem; font-size: 2rem;">Traffic Accidents</h2>
+        <p style="margin-bottom: 1rem; font-size: 1.1rem; line-height: 1.6;">
+          Report road accidents and get immediate assistance:
+        </p>
+        <ul style="text-align: left; max-width: 400px; margin: 0 auto; font-size: 1rem;">
+          <li>🚔 Police emergency response</li>
+          <li>🏥 Ambulance services</li>
+          <li>📞 Voice calls with location details</li>
+          <li>📱 SMS notifications to authorities</li>
+        </ul>
+        <div style="font-size: 1rem; margin-top: 1rem; font-weight: 600;">Save lives with instant emergency response!</div>
+      </div>
+
+      <!-- Animal Emergencies -->
+      <div class="issue-slide" style="background: linear-gradient(135deg, #28a745, #20c997); color: white; padding: 2rem; text-align: center; border-radius: var(--border-radius-xl);">
+        <div class="slide-icon" style="font-size: 4rem; margin-bottom: 1rem;">🐕🏥</div>
+        <h2 style="margin-bottom: 1rem; font-size: 2rem;">Animal Emergencies</h2>
+        <p style="margin-bottom: 1rem; font-size: 1.1rem; line-height: 1.6;">
+          Help injured or distressed animals get proper care:
+        </p>
+        <ul style="text-align: left; max-width: 400px; margin: 0 auto; font-size: 1rem;">
+          <li>🚔 Police for immediate assistance</li>
+          <li>🐾 Veterinary services</li>
+          <li>📞 Voice calls with incident details</li>
+          <li>📱 SMS alerts to animal welfare</li>
+        </ul>
+        <div style="font-size: 1rem; margin-top: 1rem; font-weight: 600;">Protect our furry friends in need!</div>
+      </div>
+
+      <!-- Pothole Reports -->
+      <div class="issue-slide" style="background: linear-gradient(135deg, #6c757d, #495057); color: white; padding: 2rem; text-align: center; border-radius: var(--border-radius-xl);">
+        <div class="slide-icon" style="font-size: 4rem; margin-bottom: 1rem;">🕳️</div>
+        <h2 style="margin-bottom: 1rem; font-size: 2rem;">Pothole Reports</h2>
+        <p style="margin-bottom: 1rem; font-size: 1.1rem; line-height: 1.6;">
+          Report road damage and get it fixed quickly:
+        </p>
+        <ul style="text-align: left; max-width: 400px; margin: 0 auto; font-size: 1rem;">
+          <li>🏛️ Municipal corporation alerts</li>
+          <li>🚔 Police notifications</li>
+          <li>📧 Email reports with images</li>
+          <li>🚨 Escalation to Ministry after 10 reports</li>
+        </ul>
+        <div style="font-size: 1rem; margin-top: 1rem; font-weight: 600;">Make roads safer for everyone!</div>
+      </div>
+
+      <!-- Garbage Management -->
+      <div class="issue-slide" style="background: linear-gradient(135deg, #17a2b8, #138496); color: white; padding: 2rem; text-align: center; border-radius: var(--border-radius-xl);">
+        <div class="slide-icon" style="font-size: 4rem; margin-bottom: 1rem;">🗑️</div>
+        <h2 style="margin-bottom: 1rem; font-size: 2rem;">Garbage & Waste Issues</h2>
+        <p style="margin-bottom: 1rem; font-size: 1.1rem; line-height: 1.6;">
+          Report waste management problems in your area:
+        </p>
+        <ul style="text-align: left; max-width: 400px; margin: 0 auto; font-size: 1rem;">
+          <li>🏛️ Municipal waste management</li>
+          <li>🚔 Police for enforcement</li>
+          <li>📧 Email reports with images</li>
+          <li>🌍 Escalation to Environment Ministry</li>
+        </ul>
+        <div style="font-size: 1rem; margin-top: 1rem; font-weight: 600;">Keep our city clean and green!</div>
+      </div>
+
+      <!-- Sewage & Water Issues -->
+      <div class="issue-slide" style="background: linear-gradient(135deg, #007bff, #0056b3); color: white; padding: 2rem; text-align: center; border-radius: var(--border-radius-xl);">
+        <div class="slide-icon" style="font-size: 4rem; margin-bottom: 1rem;">💧</div>
+        <h2 style="margin-bottom: 1rem; font-size: 2rem;">Sewage & Water Issues</h2>
+        <p style="margin-bottom: 1rem; font-size: 1.1rem; line-height: 1.6;">
+          Report water and drainage problems:
+        </p>
+        <ul style="text-align: left; max-width: 400px; margin: 0 auto; font-size: 1rem;">
+          <li>🏛️ Municipal water department</li>
+          <li>🚔 Police for urgent issues</li>
+          <li>📧 Email reports with images</li>
+          <li>🏠 Escalation to Housing Ministry</li>
+        </ul>
+        <div style="font-size: 1rem; margin-top: 1rem; font-weight: 600;">Ensure clean water for all!</div>
+      </div>
+
+      <!-- How It Works -->
+      <div class="issue-slide" style="background: linear-gradient(135deg, #6f42c1, #5a32a3); color: white; padding: 2rem; text-align: center; border-radius: var(--border-radius-xl);">
+        <div class="slide-icon" style="font-size: 4rem; margin-bottom: 1rem;">📱</div>
+        <h2 style="margin-bottom: 1rem; font-size: 2rem;">How SEWA Works</h2>
+        <p style="margin-bottom: 1rem; font-size: 1.1rem; line-height: 1.6;">
+          Simple 3-step process to get help:
+        </p>
+        <ul style="text-align: left; max-width: 400px; margin: 0 auto; font-size: 1rem;">
+          <li>📸 1. Take a photo of the issue</li>
+          <li>📍 2. Add location details</li>
+          <li>📤 3. Send report instantly</li>
+        </ul>
+        <div style="font-size: 1rem; margin-top: 1rem; font-weight: 600;">We handle the rest automatically!</div>
+      </div>
     </div>
 
-    <!-- Ad Slideshow -->
-    <div class="ad-slideshow" aria-label="Sponsored promotions">
-      <img src="sewa/public/image/Gemini_Generated_Image_vemuuwvemuuwvemu (1).png" class="active" alt="Ad 1">
-      <img src="sewa/public/image/Gemini_Generated_Image_vemuuwvemuuwvemu.png" alt="Ad 2">
-      <img src="sewa/public/image/Gemini_Generated_Image_wyzm29wyzm29wyzm.png" alt="Ad 3">
-    </div>
+    <!-- Awareness Slideshow -->
+    <div class="ad-slideshow" aria-label="Community awareness slides">
+      <!-- Garbage Management Awareness -->
+      <div class="awareness-slide active" style="background: linear-gradient(135deg, #28a745, #20c997); color: white; padding: 2rem; text-align: center; border-radius: var(--border-radius-xl);">
+        <div class="slide-icon" style="font-size: 3rem; margin-bottom: 1rem;">🗑️</div>
+        <h3 style="margin-bottom: 1rem; font-size: 1.5rem;">Proper Waste Management</h3>
+        <p style="margin-bottom: 1rem; font-size: 1rem; line-height: 1.5;">
+          • Separate wet and dry waste<br>
+          • Use designated bins for different materials<br>
+          • Compost organic waste at home<br>
+          • Report overflowing bins immediately
+        </p>
+        <div style="font-size: 0.9rem; opacity: 0.9;">Help keep our city clean! 🌱</div>
+      </div>
 
+      <!-- Civic Sense Awareness -->
+      <div class="awareness-slide" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 2rem; text-align: center; border-radius: var(--border-radius-xl);">
+        <div class="slide-icon" style="font-size: 3rem; margin-bottom: 1rem;">🤝</div>
+        <h3 style="margin-bottom: 1rem; font-size: 1.5rem;">Basic Civic Sense</h3>
+        <p style="margin-bottom: 1rem; font-size: 1rem; line-height: 1.5;">
+          • Don't litter on roads and public places<br>
+          • Use pedestrian crossings and follow traffic rules<br>
+          • Respect public property and facilities<br>
+          • Be considerate of others in public spaces
+        </p>
+        <div style="font-size: 0.9rem; opacity: 0.9;">Together we build a better community! 🏘️</div>
+      </div>
+
+      <!-- Plantation Awareness -->
+      <div class="awareness-slide" style="background: linear-gradient(135deg, #20c997, #17a2b8); color: white; padding: 2rem; text-align: center; border-radius: var(--border-radius-xl);">
+        <div class="slide-icon" style="font-size: 3rem; margin-bottom: 1rem;">🌱</div>
+        <h3 style="margin-bottom: 1rem; font-size: 1.5rem;">Plant Trees, Save Environment</h3>
+        <p style="margin-bottom: 1rem; font-size: 1rem; line-height: 1.5;">
+          • Plant native trees in your area<br>
+          • Water and care for existing plants<br>
+          • Participate in community plantation drives<br>
+          • Report tree damage or illegal cutting
+        </p>
+        <div style="font-size: 0.9rem; opacity: 0.9;">Every tree counts for our future! 🌳</div>
+      </div>
+
+      <!-- Water Conservation -->
+      <div class="awareness-slide" style="background: linear-gradient(135deg, #17a2b8, #6f42c1); color: white; padding: 2rem; text-align: center; border-radius: var(--border-radius-xl);">
+        <div class="slide-icon" style="font-size: 3rem; margin-bottom: 1rem;">💧</div>
+        <h3 style="margin-bottom: 1rem; font-size: 1.5rem;">Water Conservation</h3>
+        <p style="margin-bottom: 1rem; font-size: 1rem; line-height: 1.5;">
+          • Fix leaking taps and pipes immediately<br>
+          • Use water-saving devices and practices<br>
+          • Report water wastage in public areas<br>
+          • Harvest rainwater for gardening
+        </p>
+        <div style="font-size: 0.9rem; opacity: 0.9;">Every drop matters! 💙</div>
+      </div>
+
+      <!-- Road Safety -->
+      <div class="awareness-slide" style="background: linear-gradient(135deg, #ffc107, #fd7e14); color: white; padding: 2rem; text-align: center; border-radius: var(--border-radius-xl);">
+        <div class="slide-icon" style="font-size: 3rem; margin-bottom: 1rem;">🚦</div>
+        <h3 style="margin-bottom: 1rem; font-size: 1.5rem;">Road Safety First</h3>
+        <p style="margin-bottom: 1rem; font-size: 1rem; line-height: 1.5;">
+          • Follow traffic signals and speed limits<br>
+          • Wear helmets and seatbelts always<br>
+          • Report potholes and road damage<br>
+          • Be patient and courteous while driving
+        </p>
+        <div style="font-size: 0.9rem; opacity: 0.9;">Safety is everyone's responsibility! 🛡️</div>
+      </div>
+    </div>
+     
+    <h2 id="raise issue">
     <!-- Camera Feature -->
     <div class="box">
-      <label for="cameraInput" id="cameraLabel" class="camera-icon" style="opacity:0.5; pointer-events:auto;">📷</label>
-      <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none;">
+      <label for="cameraInput" id="cameraLabel" class="camera-icon" style="opacity:0.5; pointer-events:auto;">📷📹</label>
+      <input type="file" id="cameraInput" accept="image/*,video/*" capture="environment" style="display:none;">
       <h4>Raise Issue</h4>
-      <input type="tel" id="phoneInput" placeholder="Enter phone number (+91XXXXXXXXXX)" style="margin-top:10px;width:100%;padding:10px;border-radius:8px;border:1px solid #ccc;">
-      <div id="phoneHelp" style="margin-top:6px;font-size:12px;color:#666;text-align:left;">Enter a valid Indian number. Examples: 9876543210 or +919876543210</div>
-      <input type="text" id="basenameInput" placeholder="Add a keyword (e.g., fire, traffic, vet, missing)" style="margin-top:10px;width:100%;padding:10px;border-radius:8px;border:1px solid #ccc;">
-      <div id="basenameHelp" style="margin-top:6px;font-size:12px;color:#666;text-align:left;">This keyword will be added to the image filename to assist classification.</div>
-      <div id="sendStatus" style="display:none;margin-top:10px;font-size:13px;color:#007bff;">Sending report...</div>
-      <div id="reportResult" style="display:none;margin-top:12px;text-align:left;background:#f9f9f9;border:1px solid #ddd;border-radius:8px;padding:10px;font-size:13px;color:#222;"></div>
-
+      <div class="form-help" style="margin-bottom: 1rem; font-size: 0.9rem; color: var(--gray-600);">
+        📷 Take a photo or 📹 record a video with audio to report the issue
+      </div>
+      <input type="tel" id="phoneInput" placeholder="Enter phone number (+91XXXXXXXXXX)">
+      <div id="phoneHelp" class="form-help">Enter a valid Indian number. Examples: 9876543210 or +919876543210</div>
+      <input type="text" id="basenameInput" placeholder="Add a keyword (e.g., fire, traffic, vet, missing)">
+      <div id="basenameHelp" class="form-help">This keyword will be added to the image filename to assist classification.</div>
+      <div id="sendStatus" class="form-help" style="display:none;color:var(--info-color);font-weight:600;">Sending report...</div>
+      <div id="reportResult" class="info" style="display:none;margin-top:1rem;"></div>
+      </h2>
       <!-- Preview Section -->
+      
       <div id="preview">
-        <div class="preview-header">📸 Image Preview</div>
-        <img id="capturedPhoto" src="" alt="Captured Photo">
+        <div class="preview-header" id="previewHeader">📸 Media Preview</div>
+        <div class="media-container">
+          <img id="capturedPhoto" src="" alt="Captured Photo" style="display: none;">
+          <video id="capturedVideo" controls style="display: none; width: 100%; max-height: 300px; border-radius: var(--border-radius-lg);">
+            Your browser does not support the video tag.
+          </video>
+        </div>
         <div class="info" id="photoInfo"></div>
         <div class="preview-actions">
           <button class="preview-btn primary" id="sendReportBtn" onclick="sendCurrentReport()">📤 Send Report</button>
-          <button class="preview-btn secondary" id="retakeBtn" onclick="retakePhoto()">📷 Retake Photo</button>
+          <button class="preview-btn secondary" id="retakeBtn" onclick="retakePhoto()">📷📹 Retake</button>
         </div>
       </div>
     </div>
@@ -891,7 +1933,7 @@
 SEWA was born with a simple idea — to serve and empower. Too often, people with potential and talent are held back by circumstances beyond their control. At SEWA, we believe that a little support at the right time can transform lives, families, and communities. ❤️</p>
     </div>
     
-    <h1 id="partners">OUR PARNES</h1>
+    <h1 id="partners">OUR PARTNERS</h1>
 
     <div class="gallery" id="incidentsGallery">
       <img src="sewa/public/image/1788430.png" alt="Story 1" data-title="Story 1" data-text="This is the story behind image 1.">
@@ -944,31 +1986,86 @@ SEWA was born with a simple idea — to serve and empower. Too often, people wit
   </div>
 
   <script>
-    // Splash Screen Logic
-    document.addEventListener('DOMContentLoaded', function() {
-      const splashScreen = document.getElementById('splashScreen');
-      const mainContent = document.getElementById('mainContent');
-      
-      // Hide splash screen after 2 seconds and show main content
-      setTimeout(function() {
-        splashScreen.classList.add('fade-out');
+      // Check authentication on page load
+      window.addEventListener('load', () => {
+        const token = localStorage.getItem('sewa_auth_token');
+        if (!token) {
+          window.location.href = 'login.html';
+          return;
+        }
         
-        // Wait for fade out animation to complete before showing main content
-        setTimeout(function() {
-          splashScreen.style.display = 'none';
-          mainContent.classList.add('show');
-          
-          // Initialize all the functionality after splash screen is hidden
+        // Check if it's a simple token (from quick login)
+        try {
+          const tokenData = JSON.parse(atob(token));
+          if (tokenData.phone && tokenData.verified) {
+            // Simple token is valid, continue
+            initializeApp();
+            return;
+          }
+        } catch (e) {
+          // Not a simple token, try server verification
+        }
+        
+        // Verify token with server
+        fetch('http://localhost:3001/api/auth/verify-token', {
+          headers: {
+            'Authorization': `Bearer ${token}`
+          }
+        })
+        .then(response => {
+          if (!response.ok) {
+            localStorage.removeItem('sewa_auth_token');
+            localStorage.removeItem('sewa_user_phone');
+            window.location.href = 'login.html';
+          } else {
+            initializeApp();
+          }
+        })
+        .catch(() => {
+          localStorage.removeItem('sewa_auth_token');
+          localStorage.removeItem('sewa_user_phone');
+          window.location.href = 'login.html';
+        });
+      });
+
+    // Logout function
+    function logout() {
+      if (confirm('Are you sure you want to logout?')) {
+        localStorage.removeItem('sewa_auth_token');
+        localStorage.removeItem('sewa_user_phone');
+        window.location.href = 'login.html';
+      }
+    }
+
+    // Initialize flip cards function
+    function initializeFlipCards() {
+      document.querySelectorAll(".flip-card").forEach(card => {
+        card.addEventListener("click", () => {
+          card.classList.toggle("flipped");
+        });
+      });
+    }
+
+    // Initialize app when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+      // Initialize flip cards immediately (works for all users)
+      initializeFlipCards();
+      
+      // Only initialize if user is authenticated
+      const token = localStorage.getItem('sewa_auth_token');
+      if (token) {
           initializeApp();
-        }, 800); // Match the CSS transition duration
-      }, 2000); // Show splash for 2 seconds
+      }
     });
+
+    // Global variable for login status
+    let isLoggedIn = false;
 
     function initializeApp() {
       // Authentication is optional - users can access the app directly
       // Check if user is logged in for enhanced features
-      const userToken = localStorage.getItem('sewa_token');
-      const isLoggedIn = !!userToken;
+      const userToken = localStorage.getItem('sewa_auth_token');
+      isLoggedIn = !!userToken;
       
       // Show/hide login button based on authentication status
       const loginLink = document.getElementById('loginLink');
@@ -977,25 +2074,25 @@ SEWA was born with a simple idea — to serve and empower. Too often, people wit
       }
 
       // Main Slideshow
-      let mainSlides = document.querySelectorAll(".slideshow img");
+      let mainSlides = document.querySelectorAll(".issue-slide");
       let mainIndex = 0;
       if (mainSlides && mainSlides.length > 0) {
         setInterval(() => {
           mainSlides[mainIndex].classList.remove("active");
           mainIndex = (mainIndex + 1) % mainSlides.length;
           mainSlides[mainIndex].classList.add("active");
-        }, 3000);
+        }, 4000); // 4 seconds per slide for better readability
       }
 
-      // Ad Slideshow
-      let adSlides = document.querySelectorAll(".ad-slideshow img");
-      let adIndex = 0;
-      if (adSlides && adSlides.length > 0) {
+      // Awareness Slideshow
+      let awarenessSlides = document.querySelectorAll(".awareness-slide");
+      let awarenessIndex = 0;
+      if (awarenessSlides && awarenessSlides.length > 0) {
         setInterval(() => {
-          adSlides[adIndex].classList.remove("active");
-          adIndex = (adIndex + 1) % adSlides.length;
-          adSlides[adIndex].classList.add("active");
-        }, 2000);
+          awarenessSlides[awarenessIndex].classList.remove("active");
+          awarenessIndex = (awarenessIndex + 1) % awarenessSlides.length;
+          awarenessSlides[awarenessIndex].classList.add("active");
+        }, 4000); // 4 seconds per slide for better readability
       }
 
       // Camera Capture with Location
@@ -1045,8 +2142,8 @@ SEWA was born with a simple idea — to serve and empower. Too often, people wit
         const v = phoneInput.value.trim();
         const ok = isValidIndianPhone(v);
         setCameraEnabled(ok);
-        phoneInput.style.borderColor = ok ? '#4caf50' : '#f44336';
-        phoneHelp.style.color = ok ? '#4caf50' : '#f44336';
+        phoneInput.style.borderColor = ok ? 'var(--success-color)' : 'var(--danger-color)';
+        phoneHelp.className = ok ? 'form-help success' : 'form-help error';
         phoneHelp.textContent = ok ? 'Phone looks good.' : 'Enter valid Indian number: 9876543210 or +919876543210';
       });
 
@@ -1123,12 +2220,12 @@ SEWA was born with a simple idea — to serve and empower. Too often, people wit
           try {
             const f = new File([originalFile], newName, { type: originalFile.type });
             basenameHelp.textContent = `Filename for classification: ${newName}`;
-            basenameHelp.style.color = '#4caf50';
+            basenameHelp.className = 'form-help success';
             return f;
           } catch (_) {
             // Older browsers: fall back without rename
             basenameHelp.textContent = `Using original filename: ${originalFile.name}`;
-            basenameHelp.style.color = '#666';
+            basenameHelp.className = 'form-help';
             return originalFile;
           }
         }
@@ -1136,22 +2233,55 @@ SEWA was born with a simple idea — to serve and empower. Too often, people wit
         const finalFile = withKeywordFilename(file);
         currentFile = finalFile; // Store for later sending
 
-        const reader = new FileReader();
-        reader.onload = function(e) {
-          capturedPhoto.src = e.target.result;
-          preview.style.display = "block";
+        // Check if file is video or image
+        const isVideo = file.type.startsWith('video/');
+        const isImage = file.type.startsWith('image/');
+
+        if (isVideo) {
+          // Handle video file
+          const videoUrl = URL.createObjectURL(file);
+          capturedVideo.src = videoUrl;
+          capturedVideo.style.display = 'block';
+          capturedPhoto.style.display = 'none';
           
-          // Scroll to preview to make it visible
+          // Update preview header
+          document.getElementById('previewHeader').textContent = '📹 Video Preview';
+          
+          preview.style.display = "block";
           preview.scrollIntoView({ behavior: 'smooth', block: 'center' });
           
           // Show initial info
           photoInfo.innerHTML = `
-            👤 <b>Clicked By:</b> ${clickedBy}<br>
+            👤 <b>Recorded By:</b> ${clickedBy}<br>
             ⏰ <b>Time:</b> ${new Date().toLocaleString()}<br>
             📍 <b>Location:</b> Getting location...
           `;
-        };
-        reader.readAsDataURL(file);
+        } else if (isImage) {
+          // Handle image file
+          const reader = new FileReader();
+          reader.onload = function(e) {
+            capturedPhoto.src = e.target.result;
+            capturedPhoto.style.display = 'block';
+            capturedVideo.style.display = 'none';
+            
+            // Update preview header
+            document.getElementById('previewHeader').textContent = '📸 Image Preview';
+            
+            preview.style.display = "block";
+            preview.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            
+            // Show initial info
+            photoInfo.innerHTML = `
+              👤 <b>Clicked By:</b> ${clickedBy}<br>
+              ⏰ <b>Time:</b> ${new Date().toLocaleString()}<br>
+              📍 <b>Location:</b> Getting location...
+            `;
+          };
+          reader.readAsDataURL(file);
+        } else {
+          alert('Please select a valid image or video file.');
+          return;
+        }
 
         const now = new Date();
         const timeString = now.toLocaleString();
@@ -1231,12 +2361,7 @@ SEWA was born with a simple idea — to serve and empower. Too often, people wit
         }
       });
 
-      // Flip Cards
-      document.querySelectorAll(".flip-card").forEach(card => {
-        card.addEventListener("click", () => {
-          card.classList.toggle("flipped");
-        });
-      });
+      // Flip Cards are initialized separately
 
       // Gallery click events
       document.querySelectorAll('.gallery img').forEach(img => {
@@ -1293,45 +2418,857 @@ SEWA was born with a simple idea — to serve and empower. Too often, people wit
         currentLocation = null;
         preview.style.display = 'none';
         cameraInput.value = '';
+        
+        // Reset both image and video displays
+        capturedPhoto.style.display = 'none';
+        capturedVideo.style.display = 'none';
+        capturedPhoto.src = '';
+        capturedVideo.src = '';
+        
+        // Reset preview header
+        document.getElementById('previewHeader').textContent = '📸 Media Preview';
+        
         document.querySelector('.camera-icon').scrollIntoView({ behavior: 'smooth', block: 'center' });
       };
 
       window.fetchAndToggleUserInfo = async function() {
         const infoBox = document.getElementById('userInfo');
         
-        if (!isLoggedIn) {
-          document.getElementById('userName').innerHTML = `<b>Status:</b> Guest User`;
-          document.getElementById('userPhone').innerHTML = `<b>Phone:</b> —`;
-          document.getElementById('userAddress').innerHTML = `<b>Address:</b> —`;
-          document.getElementById('userEmail').innerHTML = `<b>Email:</b> —`;
-          infoBox.style.display = (infoBox.style.display === 'block') ? 'none' : 'block';
+        // Check login status
+        const token = localStorage.getItem('sewa_auth_token');
+        const userIsLoggedIn = !!token;
+        
+        console.log('fetchAndToggleUserInfo called, token present:', !!token);
+        
+        if (!userIsLoggedIn) {
+          // Show sample data for demonstration
+          document.getElementById('userName').textContent = 'Sample User';
+          document.getElementById('userPhone').textContent = '+91 9876543210';
+          document.getElementById('userAddress').innerHTML = `<b>Address:</b> Sample Address`;
+          document.getElementById('userEmail').innerHTML = `<b>Email:</b> sample@example.com`;
+          document.getElementById('userJoinDate').innerHTML = `<b>Member since:</b> January 1, 2024`;
+          infoBox.style.display = 'block';
+          console.log('Showing sample data - user not logged in');
           return;
         }
         
         try {
-          const token = localStorage.getItem('sewa_token');
+          const token = localStorage.getItem('sewa_auth_token');
+          console.log('Token:', token ? 'Present' : 'Missing');
           const res = await fetch(apiUrl('/api/auth/me'), { headers: { Authorization: `Bearer ${token}` } });
+          console.log('API Response status:', res.status);
           if (res.status === 401) { 
-            localStorage.removeItem('sewa_token'); 
+            localStorage.removeItem('sewa_auth_token'); 
             window.location.reload();
             return; 
           }
           const data = await res.json();
+          console.log('API Response data:', data);
           const u = (data && data.user) || {};
-          document.getElementById('userName').innerHTML = `<b>Name:</b> ${u.name || '—'}`;
-          document.getElementById('userPhone').innerHTML = `<b>Phone:</b> ${u.phone || '—'}`;
-          document.getElementById('userAddress').innerHTML = `<b>Address:</b> ${u.address || '—'}`;
+          console.log('User data:', u);
+          
+          // Update user profile display
+          document.getElementById('userName').textContent = u.name || 'Unknown User';
+          document.getElementById('userPhone').textContent = u.phone || '—';
           document.getElementById('userEmail').innerHTML = `<b>Email:</b> ${u.email || '—'}`;
-          infoBox.style.display = (infoBox.style.display === 'block') ? 'none' : 'block';
+          document.getElementById('userAddress').innerHTML = `<b>Address:</b> —`; // Address not stored yet
+          
+          console.log('Updated user display with:', {
+            name: u.name,
+            phone: u.phone,
+            email: u.email
+          });
+          
+          // Update user icon with initial
+          const userIcon = document.getElementById('userIcon');
+          if (u.name && u.name.trim()) {
+            const initial = u.name.trim().charAt(0).toUpperCase();
+            userIcon.innerHTML = `<span style="font-weight: bold; font-size: 1.2rem;">${initial}</span>`;
+          } else {
+            userIcon.innerHTML = '<i class="fas fa-user"></i>';
+          }
+          
+          // Format join date
+          if (u.created_at) {
+            const joinDate = new Date(u.created_at).toLocaleDateString('en-US', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric'
+            });
+            document.getElementById('userJoinDate').innerHTML = `<b>Member since:</b> ${joinDate}`;
+          } else {
+            document.getElementById('userJoinDate').innerHTML = `<b>Member since:</b> —`;
+          }
+          
+          // Always show the info box when user is logged in
+          infoBox.style.display = 'block';
         } catch (error) {
           console.error('Error fetching user info:', error);
-          document.getElementById('userName').innerHTML = `<b>Error:</b> Unable to load user info`;
-          document.getElementById('userPhone').innerHTML = `<b>Phone:</b> —`;
-          document.getElementById('userAddress').innerHTML = `<b>Address:</b> —`;
+          document.getElementById('userName').textContent = 'Error loading profile';
+          document.getElementById('userPhone').textContent = '—';
           document.getElementById('userEmail').innerHTML = `<b>Email:</b> —`;
-          infoBox.style.display = (infoBox.style.display === 'block') ? 'none' : 'block';
+          document.getElementById('userAddress').innerHTML = `<b>Address:</b> —`;
+          document.getElementById('userJoinDate').innerHTML = `<b>Member since:</b> —`;
+          infoBox.style.display = 'block';
         }
       };
+
+      // Test function to verify user info display
+      function testUserInfo() {
+        console.log('Testing user info display...');
+        const infoBox = document.getElementById('userInfo');
+        
+        // Test with sample data
+        document.getElementById('userName').textContent = 'Test User';
+        document.getElementById('userPhone').textContent = '+91 9876543210';
+        document.getElementById('userEmail').innerHTML = '<b>Email:</b> test@example.com';
+        document.getElementById('userAddress').innerHTML = '<b>Address:</b> Test Address';
+        document.getElementById('userJoinDate').innerHTML = '<b>Member since:</b> January 1, 2024';
+        
+        infoBox.style.display = 'block';
+        console.log('User info box should now be visible');
+      }
+
+      // ---------- Safety Tracking Functions ---------- //
+      let safetyTracking = {
+        isActive: false,
+        startTime: null,
+        destination: '',
+        destinationCoords: null,
+        altPhone: '',
+        accountType: '',
+        accountId: '',
+        estimatedTime: 30,
+        currentLocation: null,
+        trackingInterval: null,
+        map: null,
+        marker: null,
+        lastLocation: null,
+        placesService: null,
+        autocompleteService: null
+      };
+
+      // Toggle safety form visibility
+      window.toggleSafetyForm = function() {
+        const safetySection = document.getElementById('safetySection');
+        const safetyMainBtn = document.getElementById('safetyMainBtn');
+        
+        if (safetySection.style.display === 'none') {
+          safetySection.style.display = 'block';
+          safetyMainBtn.style.display = 'none';
+          initializeGooglePlaces();
+        } else {
+          safetySection.style.display = 'none';
+          safetyMainBtn.style.display = 'inline-flex';
+        }
+      };
+
+      // Initialize Google Places API
+      function initializeGooglePlaces() {
+        if (typeof google === 'undefined' || !google.maps || !google.maps.places) {
+          console.log('Google Places API not loaded yet');
+          return;
+        }
+        
+        const destinationInput = document.getElementById('destinationInput');
+        const suggestionsContainer = document.getElementById('destinationSuggestions');
+        
+        // Initialize Places Autocomplete
+        const autocomplete = new google.maps.places.Autocomplete(destinationInput, {
+          types: ['establishment', 'geocode'],
+          componentRestrictions: { country: 'in' } // Restrict to India
+        });
+        
+        // Handle place selection
+        autocomplete.addListener('place_changed', function() {
+          const place = autocomplete.getPlace();
+          if (place.geometry) {
+            safetyTracking.destination = place.formatted_address;
+            safetyTracking.destinationCoords = {
+              lat: place.geometry.location.lat(),
+              lng: place.geometry.location.lng()
+            };
+            
+            console.log('Destination selected:', safetyTracking.destination);
+            console.log('Destination coordinates:', safetyTracking.destinationCoords);
+            
+            // Calculate travel time immediately
+            calculateTravelTime();
+            
+            // Try to get current location and recalculate
+            getCurrentLocation().then(location => {
+              safetyTracking.currentLocation = location;
+              console.log('Current location updated:', location);
+              calculateTravelTime();
+            }).catch(error => {
+              console.error('Failed to get current location:', error);
+              // Use default location
+              safetyTracking.currentLocation = { lat: 28.6139, lng: 77.2090 };
+              calculateTravelTime();
+            });
+            
+            // Clear suggestions
+            suggestionsContainer.innerHTML = '';
+          }
+        });
+        
+        // Handle manual input
+        destinationInput.addEventListener('input', function() {
+          const query = this.value.trim();
+          if (query.length > 2) {
+            searchPlaces(query);
+          } else {
+            suggestionsContainer.innerHTML = '';
+          }
+        });
+      }
+
+      // Search places using Google Places API
+      function searchPlaces(query) {
+        if (!safetyTracking.placesService) {
+          const map = new google.maps.Map(document.createElement('div'));
+          safetyTracking.placesService = new google.maps.places.PlacesService(map);
+        }
+        
+        const request = {
+          query: query,
+          fields: ['name', 'formatted_address', 'geometry'],
+          locationBias: { lat: 28.6139, lng: 77.2090 }, // Delhi center
+          radius: 50000 // 50km radius
+        };
+        
+        safetyTracking.placesService.textSearch(request, function(results, status) {
+          if (status === google.maps.places.PlacesServiceStatus.OK && results) {
+            displaySuggestions(results);
+          }
+        });
+      }
+
+      // Display place suggestions
+      function displaySuggestions(places) {
+        const suggestionsContainer = document.getElementById('destinationSuggestions');
+        suggestionsContainer.innerHTML = '';
+        
+        places.slice(0, 5).forEach(place => {
+          const suggestionItem = document.createElement('div');
+          suggestionItem.className = 'suggestion-item';
+          suggestionItem.innerHTML = `
+            <div style="font-weight: 600;">${place.name}</div>
+            <div style="font-size: 0.8rem; color: var(--gray-600);">${place.formatted_address}</div>
+          `;
+          
+          suggestionItem.addEventListener('click', function() {
+            document.getElementById('destinationInput').value = place.formatted_address;
+            safetyTracking.destination = place.formatted_address;
+            safetyTracking.destinationCoords = {
+              lat: place.geometry.location.lat(),
+              lng: place.geometry.location.lng()
+            };
+            
+            console.log('Manual destination selected:', safetyTracking.destination);
+            console.log('Manual destination coordinates:', safetyTracking.destinationCoords);
+            
+            suggestionsContainer.innerHTML = '';
+            
+            // Calculate travel time immediately
+            calculateTravelTime();
+            
+            // Try to get current location and recalculate
+            getCurrentLocation().then(location => {
+              safetyTracking.currentLocation = location;
+              console.log('Current location updated:', location);
+              calculateTravelTime();
+            }).catch(error => {
+              console.error('Failed to get current location:', error);
+              // Use default location
+              safetyTracking.currentLocation = { lat: 28.6139, lng: 77.2090 };
+              calculateTravelTime();
+            });
+          });
+          
+          suggestionsContainer.appendChild(suggestionItem);
+        });
+      }
+
+      // Calculate travel time - Simple and reliable method
+      function calculateTravelTime() {
+        console.log('Calculating travel time...');
+        
+        // If no destination selected, set default
+        if (!safetyTracking.destinationCoords) {
+          console.log('No destination selected, using default time');
+          safetyTracking.estimatedTime = 30;
+          document.getElementById('estimatedTime').value = 30;
+          return;
+        }
+        
+        // If no current location, use default location (Delhi)
+        if (!safetyTracking.currentLocation) {
+          console.log('No current location, using default location');
+          safetyTracking.currentLocation = { lat: 28.6139, lng: 77.2090 }; // Delhi
+        }
+        
+        console.log('From:', safetyTracking.currentLocation, 'To:', safetyTracking.destinationCoords);
+        
+        // Calculate distance
+        const distance = calculateDistance(safetyTracking.currentLocation, safetyTracking.destinationCoords);
+        console.log('Distance:', distance, 'km');
+        
+        // Simple time calculation based on distance
+        let estimatedMinutes;
+        
+        if (distance < 0.5) {
+          estimatedMinutes = 5; // Very close
+        } else if (distance < 2) {
+          estimatedMinutes = Math.ceil(distance * 4); // Dense city traffic
+        } else if (distance < 10) {
+          estimatedMinutes = Math.ceil(distance * 3); // City driving
+        } else if (distance < 50) {
+          estimatedMinutes = Math.ceil(distance * 2.5); // Mixed roads
+        } else {
+          estimatedMinutes = Math.ceil(distance * 2); // Highway
+        }
+        
+        // Ensure minimum time
+        estimatedMinutes = Math.max(estimatedMinutes, 5);
+        
+        // Add 20% buffer for traffic
+        estimatedMinutes = Math.ceil(estimatedMinutes * 1.2);
+        
+        console.log('Final estimated time:', estimatedMinutes, 'minutes');
+        
+        safetyTracking.estimatedTime = estimatedMinutes;
+        document.getElementById('estimatedTime').value = estimatedMinutes;
+      }
+
+      // Calculate distance between two points (Haversine formula)
+      function calculateDistance(point1, point2) {
+        const R = 6371; // Earth's radius in kilometers
+        const dLat = (point2.lat - point1.lat) * Math.PI / 180;
+        const dLng = (point2.lng - point1.lng) * Math.PI / 180;
+        const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+                  Math.cos(point1.lat * Math.PI / 180) * Math.cos(point2.lat * Math.PI / 180) *
+                  Math.sin(dLng/2) * Math.sin(dLng/2);
+        const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+        const distance = R * c; // Distance in kilometers
+        
+        // Round to 2 decimal places for better accuracy
+        return Math.round(distance * 100) / 100;
+      }
+
+      // Initialize Google Maps
+      function initMap() {
+        if (typeof google === 'undefined') {
+          console.log('Google Maps not loaded yet');
+          return;
+        }
+        
+        const mapElement = document.getElementById('map');
+        if (!mapElement) return;
+        
+        // Default location (Delhi)
+        const defaultLocation = { lat: 28.6139, lng: 77.2090 };
+        
+        safetyTracking.map = new google.maps.Map(mapElement, {
+          zoom: 15,
+          center: defaultLocation,
+          mapTypeId: 'roadmap'
+        });
+        
+        safetyTracking.marker = new google.maps.Marker({
+          position: defaultLocation,
+          map: safetyTracking.map,
+          title: 'Your Location',
+          icon: {
+            url: 'https://maps.google.com/mapfiles/ms/icons/red-dot.png'
+          }
+        });
+      }
+
+      // Load Google Maps API
+      function loadGoogleMaps() {
+        if (typeof google !== 'undefined') {
+          initMap();
+          return;
+        }
+        
+        const script = document.createElement('script');
+        script.src = `https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&libraries=places&callback=initMap`;
+        script.async = true;
+        script.defer = true;
+        document.head.appendChild(script);
+      }
+
+      // Start safety tracking
+      window.startSafetyTracking = async function() {
+        const destination = document.getElementById('destinationInput').value.trim();
+        const altPhone = document.getElementById('altPhoneInput').value.trim();
+        const accountType = document.getElementById('accountType').value;
+        const accountId = document.getElementById('accountId').value.trim();
+        const estimatedTime = parseInt(document.getElementById('estimatedTime').value) || 30;
+        
+        // Validation
+        if (!destination) {
+          alert('Please enter your destination location');
+          return;
+        }
+        
+        if (!altPhone) {
+          alert('Please enter an alternative phone number');
+          return;
+        }
+        
+        if (!accountType) {
+          alert('Please select your account type');
+          return;
+        }
+        
+        if (!accountId) {
+          alert('Please enter your account ID or email');
+          return;
+        }
+        
+        try {
+          // Get current location first
+          const currentLocation = await getCurrentLocation();
+          safetyTracking.currentLocation = currentLocation;
+          
+          // Recalculate travel time with current location if not already calculated
+          if (safetyTracking.destinationCoords && !safetyTracking.estimatedTime) {
+            calculateTravelTime();
+          }
+          
+          // Start tracking on backend
+          const response = await fetch('http://localhost:3001/api/safety/start', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${localStorage.getItem('sewa_auth_token')}`
+            },
+            body: JSON.stringify({
+              destination,
+              altPhone,
+              accountType,
+              accountId,
+              estimatedTime,
+              currentLocation,
+              destinationCoords: safetyTracking.destinationCoords
+            })
+          });
+          
+          const result = await response.json();
+          
+          if (!result.success) {
+            throw new Error(result.error || 'Failed to start tracking');
+          }
+          
+          // Start tracking locally
+          safetyTracking.isActive = true;
+          safetyTracking.startTime = new Date();
+          safetyTracking.destination = destination;
+          safetyTracking.altPhone = altPhone;
+          safetyTracking.accountType = accountType;
+          safetyTracking.accountId = accountId;
+          safetyTracking.estimatedTime = estimatedTime;
+          safetyTracking.trackingId = result.trackingId;
+          safetyTracking.currentLocation = currentLocation;
+          
+          // Update UI
+          document.getElementById('startTrackingBtn').style.display = 'none';
+          document.getElementById('stopTrackingBtn').style.display = 'inline-flex';
+          document.getElementById('safetyStatus').style.display = 'block';
+          
+          // Update status display
+          document.getElementById('currentDestination').textContent = destination;
+          document.getElementById('trackingStartTime').textContent = safetyTracking.startTime.toLocaleString();
+          document.getElementById('trackingETA').textContent = new Date(safetyTracking.startTime.getTime() + estimatedTime * 60000).toLocaleString();
+          document.getElementById('trackingAccountType').textContent = accountType;
+          document.getElementById('trackingLatitude').textContent = currentLocation ? currentLocation.lat.toFixed(6) : 'Getting location...';
+          document.getElementById('trackingLongitude').textContent = currentLocation ? currentLocation.lng.toFixed(6) : 'Getting location...';
+          
+          // Start location tracking
+          startLocationTracking();
+          
+          // Set up confirmation calls
+          scheduleConfirmationCalls();
+          
+          // Load Google Maps if not already loaded
+          loadGoogleMaps();
+          
+          console.log('Safety tracking started:', safetyTracking);
+        } catch (error) {
+          console.error('Failed to start safety tracking:', error);
+          alert('Failed to start safety tracking: ' + error.message);
+        }
+      };
+
+      // Stop safety tracking
+      window.stopSafetyTracking = async function() {
+        try {
+          // Stop tracking on backend
+          if (safetyTracking.trackingId) {
+            await fetch('http://localhost:3001/api/safety/stop', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${localStorage.getItem('sewa_auth_token')}`
+              },
+              body: JSON.stringify({
+                trackingId: safetyTracking.trackingId
+              })
+            });
+          }
+        } catch (error) {
+          console.error('Failed to stop tracking on backend:', error);
+        }
+        
+        // Stop tracking locally
+        safetyTracking.isActive = false;
+        
+        // Clear intervals
+        if (safetyTracking.trackingInterval) {
+          clearInterval(safetyTracking.trackingInterval);
+          safetyTracking.trackingInterval = null;
+        }
+        
+        // Update UI
+        document.getElementById('startTrackingBtn').style.display = 'inline-flex';
+        document.getElementById('stopTrackingBtn').style.display = 'none';
+        document.getElementById('safetyStatus').style.display = 'none';
+        
+        // Reset form
+        document.getElementById('destinationInput').value = '';
+        document.getElementById('altPhoneInput').value = '';
+        document.getElementById('accountType').value = '';
+        document.getElementById('estimatedTime').value = '30';
+        
+        console.log('Safety tracking stopped');
+      };
+
+      // Get current location helper
+      function getCurrentLocation() {
+        return new Promise((resolve, reject) => {
+          if (!navigator.geolocation) {
+            reject(new Error('Geolocation not supported'));
+            return;
+          }
+          
+          navigator.geolocation.getCurrentPosition(
+            (position) => {
+              resolve({
+                lat: position.coords.latitude,
+                lng: position.coords.longitude
+              });
+            },
+            (error) => {
+              reject(new Error('Location access denied'));
+            }
+          );
+        });
+      }
+
+      // Start location tracking
+      function startLocationTracking() {
+        if (!safetyTracking.isActive) return;
+        
+        // Get current location
+        if (navigator.geolocation) {
+          navigator.geolocation.getCurrentPosition(
+            (position) => {
+              const lat = position.coords.latitude;
+              const lng = position.coords.longitude;
+              
+              safetyTracking.currentLocation = { lat, lng };
+              safetyTracking.lastLocation = { lat, lng };
+              
+              // Update map if available
+              if (safetyTracking.map && safetyTracking.marker) {
+                const newPosition = new google.maps.LatLng(lat, lng);
+                safetyTracking.marker.setPosition(newPosition);
+                safetyTracking.map.setCenter(newPosition);
+              }
+              
+              // Get address
+              getAddressFromCoords(lat, lng);
+              
+              // Update display fields
+              document.getElementById('trackingLatitude').textContent = lat.toFixed(6);
+              document.getElementById('trackingLongitude').textContent = lng.toFixed(6);
+            },
+            (error) => {
+              console.error('Location error:', error);
+              document.getElementById('currentLocation').textContent = 'Location access denied';
+            }
+          );
+        }
+        
+        // Set up periodic location updates
+        safetyTracking.trackingInterval = setInterval(() => {
+          if (safetyTracking.isActive) {
+            updateLocation();
+          }
+        }, 30000); // Update every 30 seconds
+      }
+
+      // Update location
+      async function updateLocation() {
+        if (!navigator.geolocation || !safetyTracking.isActive) return;
+        
+        try {
+          const position = await getCurrentLocation();
+          const lat = position.lat;
+          const lng = position.lng;
+          
+          safetyTracking.currentLocation = { lat, lng };
+          safetyTracking.lastLocation = { lat, lng };
+          
+          // Update backend
+          if (safetyTracking.trackingId) {
+            await fetch('http://localhost:3001/api/safety/update-location', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${localStorage.getItem('sewa_auth_token')}`
+              },
+              body: JSON.stringify({
+                trackingId: safetyTracking.trackingId,
+                currentLocation: { lat, lng }
+              })
+            });
+          }
+          
+          // Update map if available
+          if (safetyTracking.map && safetyTracking.marker) {
+            const newPosition = new google.maps.LatLng(lat, lng);
+            safetyTracking.marker.setPosition(newPosition);
+          }
+          
+          // Update display fields
+          document.getElementById('trackingLatitude').textContent = lat.toFixed(6);
+          document.getElementById('trackingLongitude').textContent = lng.toFixed(6);
+          
+          // Check if destination reached
+          checkDestinationReached(lat, lng);
+        } catch (error) {
+          console.error('Location update error:', error);
+        }
+      }
+
+      // Get address from coordinates
+      async function getAddressFromCoords(lat, lng) {
+        try {
+          const response = await fetch(
+            `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}`
+          );
+          const data = await response.json();
+          const address = data.display_name || 'Address not found';
+          document.getElementById('currentLocation').textContent = address;
+        } catch (error) {
+          console.error('Address lookup error:', error);
+          document.getElementById('currentLocation').textContent = 'Address lookup failed';
+        }
+      }
+
+      // Check if destination reached
+      function checkDestinationReached(lat, lng) {
+        // This is a simplified check - in a real app, you'd use proper geocoding
+        // to compare with the destination address
+        const timeElapsed = (new Date() - safetyTracking.startTime) / 60000; // minutes
+        
+        if (timeElapsed >= safetyTracking.estimatedTime) {
+          // Time exceeded - make confirmation calls and send email
+          console.log('Estimated arrival time reached, triggering confirmation calls and email');
+          makeConfirmationCalls();
+          sendSafetyEmail('arrival_time_reached');
+        }
+      }
+
+      // Send safety tracking email
+      async function sendSafetyEmail(emailType) {
+        try {
+          if (!safetyTracking.trackingId) {
+            console.log('No tracking ID available for email');
+            return;
+          }
+
+          console.log(`Sending safety email: ${emailType}`);
+
+          const response = await fetch('/api/safety/send-email', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${localStorage.getItem('sewa_auth_token')}`
+            },
+            body: JSON.stringify({
+              trackingId: safetyTracking.trackingId,
+              emailType: emailType,
+              trackingData: {
+                accountType: safetyTracking.accountType,
+                accountId: safetyTracking.accountId
+              }
+            })
+          });
+
+          if (response.ok) {
+            console.log(`Safety email sent successfully: ${emailType}`);
+          } else {
+            console.error('Failed to send safety email:', await response.text());
+          }
+        } catch (error) {
+          console.error('Safety email error:', error);
+        }
+      }
+
+      // Schedule confirmation calls
+      function scheduleConfirmationCalls() {
+        const estimatedTimeMs = safetyTracking.estimatedTime * 60000;
+        
+        // Call at estimated arrival time
+        setTimeout(() => {
+          if (safetyTracking.isActive) {
+            console.log('Scheduled call at estimated arrival time');
+            makeConfirmationCalls();
+            sendSafetyEmail('arrival_time_reached');
+          }
+        }, estimatedTimeMs);
+        
+        // Call 30 minutes after estimated time if not confirmed
+        setTimeout(() => {
+          if (safetyTracking.isActive) {
+            console.log('Scheduled call 30 minutes after estimated time');
+            makeConfirmationCalls();
+            sendSafetyEmail('arrival_time_exceeded');
+            // Send last location to alternate number
+            sendLastLocationToAlternate();
+          }
+        }, estimatedTimeMs + 1800000); // 30 minutes after ETA
+      }
+
+      // Make confirmation calls
+      async function makeConfirmationCalls() {
+        if (!safetyTracking.isActive) return;
+        
+        const userPhone = localStorage.getItem('sewa_user_phone') || 'Unknown';
+        const altPhone = safetyTracking.altPhone;
+        
+        try {
+          // Call primary number first
+          const primaryCall = await makeCall(userPhone, 'safety_confirmation');
+          if (primaryCall.success) {
+            console.log('Primary call successful');
+            safetyTracking.isActive = false;
+            return;
+          }
+          
+          // If primary call fails, call alternate number
+          const altCall = await makeCall(altPhone, 'safety_confirmation_alt');
+          if (altCall.success) {
+            console.log('Alternate call successful');
+            safetyTracking.isActive = false;
+          }
+        } catch (error) {
+          console.error('Call error:', error);
+        }
+      }
+
+      // Make a call (placeholder - integrate with your calling service)
+      async function makeCall(phoneNumber, callType) {
+        try {
+          const response = await fetch('http://localhost:3001/api/safety/call', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${localStorage.getItem('sewa_auth_token')}`
+            },
+            body: JSON.stringify({
+              phone: phoneNumber,
+              callType: callType,
+              destination: safetyTracking.destination,
+              currentLocation: safetyTracking.currentLocation,
+              trackingData: {
+                accountType: safetyTracking.accountType,
+                accountId: safetyTracking.accountId,
+                altPhone: safetyTracking.altPhone,
+                estimatedTime: safetyTracking.estimatedTime,
+                startTime: safetyTracking.startTime,
+                isActive: safetyTracking.isActive
+              }
+            })
+          });
+          
+          const result = await response.json();
+          return result;
+        } catch (error) {
+          console.error('Call API error:', error);
+          return { success: false, error: error.message };
+        }
+      }
+
+      // Send last location to alternate number
+      async function sendLastLocationToAlternate() {
+        if (!safetyTracking.lastLocation) return;
+        
+        try {
+          const response = await fetch('http://localhost:3001/api/safety/last-location', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${localStorage.getItem('sewa_auth_token')}`
+            },
+            body: JSON.stringify({
+              altPhone: safetyTracking.altPhone,
+              lastLocation: safetyTracking.lastLocation,
+              destination: safetyTracking.destination,
+              trackingData: {
+                accountType: safetyTracking.accountType,
+                accountId: safetyTracking.accountId,
+                altPhone: safetyTracking.altPhone,
+                estimatedTime: safetyTracking.estimatedTime,
+                startTime: safetyTracking.startTime,
+                isActive: safetyTracking.isActive
+              }
+            })
+          });
+          
+          const result = await response.json();
+          console.log('Last location sent:', result);
+        } catch (error) {
+          console.error('Last location API error:', error);
+        }
+      }
+
+      // Recalculate travel time manually
+      window.recalculateTravelTime = function() {
+        console.log('Manual recalculate triggered');
+        console.log('Current state:', {
+          destination: safetyTracking.destination,
+          destinationCoords: safetyTracking.destinationCoords,
+          currentLocation: safetyTracking.currentLocation
+        });
+        
+        if (safetyTracking.destinationCoords) {
+          // Get fresh current location
+          getCurrentLocation().then(location => {
+            safetyTracking.currentLocation = location;
+            console.log('Fresh location obtained:', location);
+            calculateTravelTime();
+          }).catch(error => {
+            console.error('Failed to get current location:', error);
+            // Use default location
+            safetyTracking.currentLocation = { lat: 28.6139, lng: 77.2090 };
+            calculateTravelTime();
+          });
+        } else {
+          alert('Please select a destination first.');
+        }
+      };
+
+
+      // Initialize safety tracking on page load
+      document.addEventListener('DOMContentLoaded', function() {
+        // Load Google Maps API
+        loadGoogleMaps();
+      });
 
       function showReportDetails(report) {
         const modal = document.getElementById('modal');

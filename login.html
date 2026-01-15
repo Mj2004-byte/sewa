@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEWA - Login & Register</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* CSS Variables for Design System */
+    :root {
+      --primary-color: #667eea;
+      --secondary-color: #764ba2;
+      --accent-color: #ff6b35;
+      --success-color: #28a745;
+      --warning-color: #ffc107;
+      --danger-color: #dc3545;
+      --info-color: #17a2b8;
+      --light-color: #f8f9fa;
+      --dark-color: #343a40;
+      --white: #ffffff;
+      --gray-100: #f8f9fa;
+      --gray-200: #e9ecef;
+      --gray-300: #dee2e6;
+      --gray-400: #ced4da;
+      --gray-500: #adb5bd;
+      --gray-600: #6c757d;
+      --gray-700: #495057;
+      --gray-800: #343a40;
+      --gray-900: #212529;
+      
+      --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-size-xs: 0.75rem;
+      --font-size-sm: 0.875rem;
+      --font-size-base: 1rem;
+      --font-size-lg: 1.125rem;
+      --font-size-xl: 1.25rem;
+      --font-size-2xl: 1.5rem;
+      --font-size-3xl: 1.875rem;
+      --font-size-4xl: 2.25rem;
+      
+      --border-radius: 0.5rem;
+      --border-radius-lg: 0.75rem;
+      --border-radius-xl: 1rem;
+      --border-radius-2xl: 1.5rem;
+      
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-family);
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .auth-container {
+      background: var(--white);
+      border-radius: var(--border-radius-2xl);
+      box-shadow: var(--shadow-xl);
+      padding: 2rem;
+      width: 100%;
+      max-width: 400px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .auth-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    }
+
+    .auth-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .auth-logo {
+      font-size: var(--font-size-4xl);
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+
+    .auth-subtitle {
+      color: var(--gray-600);
+      font-size: var(--font-size-lg);
+    }
+
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .form-label {
+      font-weight: 600;
+      color: var(--gray-700);
+      font-size: var(--font-size-sm);
+    }
+
+    .form-input {
+      padding: 0.875rem 1rem;
+      border: 2px solid var(--gray-200);
+      border-radius: var(--border-radius-lg);
+      font-size: var(--font-size-base);
+      transition: var(--transition);
+      background: var(--white);
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .form-input.error {
+      border-color: var(--danger-color);
+      box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.1);
+    }
+
+    .form-input.success {
+      border-color: var(--success-color);
+      box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.1);
+    }
+
+    .phone-input-container {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .country-code {
+      width: 80px;
+      background: var(--gray-100);
+      color: var(--gray-600);
+      font-weight: 600;
+    }
+
+    .phone-number {
+      flex: 1;
+    }
+
+    .otp-container {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .otp-input {
+      width: 100%;
+      height: 50px;
+      text-align: center;
+      font-size: var(--font-size-xl);
+      font-weight: 600;
+      border: 2px solid var(--gray-200);
+      border-radius: var(--border-radius);
+      transition: var(--transition);
+    }
+
+    .otp-input:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .otp-input.filled {
+      border-color: var(--success-color);
+      background: rgba(40, 167, 69, 0.05);
+    }
+
+    .btn {
+      padding: 0.875rem 1.5rem;
+      border: none;
+      border-radius: var(--border-radius-lg);
+      font-size: var(--font-size-base);
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-secondary {
+      background: var(--gray-100);
+      color: var(--gray-700);
+      border: 2px solid var(--gray-200);
+    }
+
+    .btn-secondary:hover {
+      background: var(--gray-200);
+    }
+
+    .btn-link {
+      background: none;
+      color: var(--primary-color);
+      text-decoration: underline;
+      padding: 0.5rem;
+    }
+
+    .btn-link:hover {
+      color: var(--secondary-color);
+    }
+
+    .form-help {
+      font-size: var(--font-size-sm);
+      color: var(--gray-500);
+    }
+
+    .form-error {
+      font-size: var(--font-size-sm);
+      color: var(--danger-color);
+      display: none;
+    }
+
+    .form-success {
+      font-size: var(--font-size-sm);
+      color: var(--success-color);
+      display: none;
+    }
+
+    .form-error.show, .form-success.show {
+      display: block;
+    }
+
+    .auth-switch {
+      text-align: center;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--gray-200);
+    }
+
+    .loading {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .loading.show {
+      display: flex;
+    }
+
+    .spinner {
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--gray-300);
+      border-top: 2px solid var(--primary-color);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .step {
+      display: none;
+    }
+
+    .step.active {
+      display: block;
+    }
+
+    .step-indicator {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+
+    .step-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--gray-300);
+      margin: 0 0.5rem;
+      transition: var(--transition);
+    }
+
+    .step-dot.active {
+      background: var(--primary-color);
+    }
+
+    .step-dot.completed {
+      background: var(--success-color);
+    }
+
+    .resend-timer {
+      text-align: center;
+      margin-top: 1rem;
+      font-size: var(--font-size-sm);
+      color: var(--gray-600);
+    }
+
+    .resend-btn {
+      background: none;
+      border: none;
+      color: var(--primary-color);
+      cursor: pointer;
+      text-decoration: underline;
+      font-size: var(--font-size-sm);
+    }
+
+    .resend-btn:disabled {
+      color: var(--gray-400);
+      cursor: not-allowed;
+      text-decoration: none;
+    }
+
+    .registration-fields {
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--gray-200);
+      animation: slideDown 0.3s ease-out;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Splash Screen Styles */
+    .splash-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.5s ease-out;
+    }
+
+    .splash-screen.fade-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .splash-container {
+      text-align: center;
+      color: white;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    .logo {
+      font-size: 4rem;
+      font-weight: bold;
+      margin-bottom: 1rem;
+      text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    .founder {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      opacity: 0.9;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      opacity: 0.8;
+      margin-bottom: 2rem;
+    }
+
+    .loading-dots {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      background: white;
+      border-radius: 50%;
+      animation: loading 1.4s infinite ease-in-out both;
+    }
+
+    .dot:nth-child(1) { animation-delay: -0.32s; }
+    .dot:nth-child(2) { animation-delay: -0.16s; }
+    .dot:nth-child(3) { animation-delay: 0s; }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes glow {
+      from {
+        text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+      }
+      to {
+        text-shadow: 0 0 30px rgba(255, 255, 255, 0.8), 0 0 40px rgba(255, 255, 255, 0.3);
+      }
+    }
+
+    @keyframes loading {
+      0%, 80%, 100% {
+        transform: scale(0);
+        opacity: 0.5;
+      }
+      40% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .logo {
+        font-size: 3rem;
+      }
+      
+      .founder {
+        font-size: 1rem;
+      }
+      
+      .subtitle {
+        font-size: 0.9rem;
+      }
+      
+      .auth-container {
+        padding: 1.5rem;
+        margin: 0.5rem;
+      }
+      
+      .otp-container {
+        gap: 0.25rem;
+      }
+      
+      .otp-input {
+        height: 45px;
+        font-size: var(--font-size-lg);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Splash Screen -->
+  <div class="splash-screen" id="splashScreen">
+    <div class="splash-container">
+      <div class="logo">SEWA</div>
+      <div class="founder">Founded by Manish Kumar Jha</div>
+      <div class="subtitle">Connecting Communities Through Service</div>
+      <div class="loading-dots">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="auth-container">
+    <div class="auth-header">
+      <div class="auth-logo">SEWA</div>
+      <div class="auth-subtitle">Community Support Platform</div>
+    </div>
+
+    <!-- Step Indicator -->
+    <div class="step-indicator">
+      <div class="step-dot active" id="step1-dot"></div>
+      <div class="step-dot" id="step2-dot"></div>
+    </div>
+
+    <!-- Step 1: Phone Number -->
+    <div class="step active" id="step1">
+      <form class="auth-form" id="phoneForm">
+        <div class="form-group">
+          <label class="form-label" for="phoneNumber">Enter your phone number</label>
+          <div class="phone-input-container">
+            <input type="text" class="form-input country-code" value="+91" readonly>
+            <input type="tel" class="form-input phone-number" id="phoneNumber" placeholder="9876543210" maxlength="10" required>
+          </div>
+          <div class="form-help">We'll send you a verification code</div>
+          <div class="form-error" id="phoneError"></div>
+        </div>
+
+        <!-- Registration fields (shown only when registering) -->
+        <div id="registrationFields" class="registration-fields" style="display: none;">
+          <div class="form-group">
+            <label class="form-label" for="fullName">Full Name</label>
+            <input type="text" class="form-input" id="fullName" placeholder="Enter your full name">
+            <div class="form-help">This will be displayed in your profile</div>
+            <div class="form-error" id="nameError"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="email">Email Address</label>
+            <input type="email" class="form-input" id="email" placeholder="Enter your email address">
+            <div class="form-help">We'll use this for important notifications</div>
+            <div class="form-error" id="emailError"></div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="sendOtpBtn">
+          <span class="btn-text">Send OTP</span>
+          <div class="loading">
+            <div class="spinner"></div>
+            <span>Sending...</span>
+          </div>
+        </button>
+      </form>
+    </div>
+
+    <!-- Step 2: OTP Verification -->
+    <div class="step" id="step2">
+      <form class="auth-form" id="otpForm">
+        <div class="form-group">
+          <label class="form-label">Enter verification code</label>
+          <div class="otp-container" id="otpContainer">
+            <input type="text" class="otp-input" maxlength="1" data-index="0">
+            <input type="text" class="otp-input" maxlength="1" data-index="1">
+            <input type="text" class="otp-input" maxlength="1" data-index="2">
+            <input type="text" class="otp-input" maxlength="1" data-index="3">
+            <input type="text" class="otp-input" maxlength="1" data-index="4">
+            <input type="text" class="otp-input" maxlength="1" data-index="5">
+          </div>
+          <div class="form-help">Enter the 6-digit code sent to your phone</div>
+          <div class="form-error" id="otpError"></div>
+          <div class="form-success" id="otpSuccess"></div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="verifyOtpBtn">
+          <span class="btn-text">Verify OTP</span>
+          <div class="loading">
+            <div class="spinner"></div>
+            <span>Verifying...</span>
+          </div>
+        </button>
+
+        <div class="resend-timer">
+          <span id="resendText">Resend OTP in <span id="countdown">60</span>s</span>
+          <button type="button" class="resend-btn" id="resendBtn" disabled>Resend OTP</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="auth-switch">
+      <span id="switchText">Don't have an account? </span>
+      <button type="button" class="btn-link" id="switchBtn">Register</button>
+    </div>
+  </div>
+
+  <script>
+    // Global variables
+    let currentStep = 1;
+    let phoneNumber = '';
+    let isLogin = true;
+    let resendTimer = null;
+    let countdown = 60;
+
+    // DOM elements
+    const step1 = document.getElementById('step1');
+    const step2 = document.getElementById('step2');
+    const step1Dot = document.getElementById('step1-dot');
+    const step2Dot = document.getElementById('step2-dot');
+    const phoneForm = document.getElementById('phoneForm');
+    const otpForm = document.getElementById('otpForm');
+    const phoneNumberInput = document.getElementById('phoneNumber');
+    const phoneError = document.getElementById('phoneError');
+    const otpError = document.getElementById('otpError');
+    const otpSuccess = document.getElementById('otpSuccess');
+    const sendOtpBtn = document.getElementById('sendOtpBtn');
+    const verifyOtpBtn = document.getElementById('verifyOtpBtn');
+    const resendBtn = document.getElementById('resendBtn');
+    const resendText = document.getElementById('resendText');
+    const countdownSpan = document.getElementById('countdown');
+    const switchBtn = document.getElementById('switchBtn');
+    const switchText = document.getElementById('switchText');
+    
+    // Registration fields
+    const registrationFields = document.getElementById('registrationFields');
+    const fullNameInput = document.getElementById('fullName');
+    const emailInput = document.getElementById('email');
+    const nameError = document.getElementById('nameError');
+    const emailError = document.getElementById('emailError');
+
+    // OTP inputs
+    const otpInputs = document.querySelectorAll('.otp-input');
+
+    // Phone number validation
+    function validatePhoneNumber(phone) {
+      const phoneRegex = /^[6-9]\d{9}$/;
+      return phoneRegex.test(phone);
+    }
+
+    // Name validation
+    function validateName(name) {
+      return name.trim().length >= 2;
+    }
+
+    // Email validation
+    function validateEmail(email) {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return emailRegex.test(email);
+    }
+
+    // Show error message
+    function showError(element, message) {
+      element.textContent = message;
+      element.classList.add('show');
+      setTimeout(() => {
+        element.classList.remove('show');
+      }, 5000);
+    }
+
+    // Show success message
+    function showSuccess(element, message) {
+      element.textContent = message;
+      element.classList.add('show');
+      setTimeout(() => {
+        element.classList.remove('show');
+      }, 3000);
+    }
+
+    // Set loading state
+    function setLoading(button, isLoading) {
+      const btnText = button.querySelector('.btn-text');
+      const loading = button.querySelector('.loading');
+      
+      if (isLoading) {
+        btnText.style.display = 'none';
+        loading.classList.add('show');
+        button.disabled = true;
+      } else {
+        btnText.style.display = 'block';
+        loading.classList.remove('show');
+        button.disabled = false;
+      }
+    }
+
+    // Move to next step
+    function nextStep() {
+      if (currentStep === 1) {
+        step1.classList.remove('active');
+        step2.classList.add('active');
+        step1Dot.classList.remove('active');
+        step1Dot.classList.add('completed');
+        step2Dot.classList.add('active');
+        currentStep = 2;
+        
+        // Focus first OTP input
+        otpInputs[0].focus();
+        startResendTimer();
+      }
+    }
+
+    // Move to previous step
+    function prevStep() {
+      if (currentStep === 2) {
+        step2.classList.remove('active');
+        step1.classList.add('active');
+        step2Dot.classList.remove('active');
+        step1Dot.classList.remove('completed');
+        step1Dot.classList.add('active');
+        currentStep = 1;
+        
+        // Clear OTP inputs
+        otpInputs.forEach(input => {
+          input.value = '';
+          input.classList.remove('filled');
+        });
+        
+        // Clear timer
+        if (resendTimer) {
+          clearInterval(resendTimer);
+          resendTimer = null;
+        }
+      }
+    }
+
+    // Start resend timer
+    function startResendTimer() {
+      countdown = 60;
+      resendBtn.disabled = true;
+      resendText.style.display = 'block';
+      
+      resendTimer = setInterval(() => {
+        countdown--;
+        countdownSpan.textContent = countdown;
+        
+        if (countdown <= 0) {
+          clearInterval(resendTimer);
+          resendBtn.disabled = false;
+          resendText.style.display = 'none';
+        }
+      }, 1000);
+    }
+
+    // Send OTP
+    async function sendOTP() {
+      const phone = phoneNumberInput.value.trim();
+      
+      if (!validatePhoneNumber(phone)) {
+        showError(phoneError, 'Please enter a valid 10-digit Indian phone number');
+        phoneNumberInput.classList.add('error');
+        return;
+      }
+      
+      // Validate registration fields if registering
+      if (!isLogin) {
+        const name = fullNameInput.value.trim();
+        const email = emailInput.value.trim();
+        
+        if (!validateName(name)) {
+          showError(nameError, 'Please enter a valid name (at least 2 characters)');
+          fullNameInput.classList.add('error');
+          return;
+        }
+        
+        if (!validateEmail(email)) {
+          showError(emailError, 'Please enter a valid email address');
+          emailInput.classList.add('error');
+          return;
+        }
+        
+        // Clear any previous errors
+        nameError.classList.remove('show');
+        emailError.classList.remove('show');
+        fullNameInput.classList.remove('error');
+        emailInput.classList.remove('error');
+      }
+      
+      phoneNumberInput.classList.remove('error');
+      phoneNumber = phone;
+      setLoading(sendOtpBtn, true);
+      
+      try {
+        const requestBody = {
+          phone: `+91${phone}`,
+          isLogin: isLogin
+        };
+        
+        // Include name and email for registration
+        if (!isLogin) {
+          requestBody.name = fullNameInput.value.trim();
+          requestBody.email = emailInput.value.trim();
+        }
+        
+        const response = await fetch('http://localhost:3001/api/auth/send-otp', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(requestBody)
+        });
+        
+        const data = await response.json();
+        
+        if (response.ok) {
+          // Always show OTP for development since SMS is not working
+          if (data.otp) {
+            showSuccess(phoneError, `OTP: ${data.otp} (Use this code to verify)`);
+          } else {
+            showSuccess(phoneError, 'OTP sent! Check console for the code.');
+          }
+          phoneNumberInput.classList.add('success');
+          nextStep();
+        } else {
+          showError(phoneError, data.error || 'Failed to send OTP');
+          phoneNumberInput.classList.add('error');
+        }
+      } catch (error) {
+        showError(phoneError, 'Network error. Please try again.');
+        phoneNumberInput.classList.add('error');
+      } finally {
+        setLoading(sendOtpBtn, false);
+      }
+    }
+
+    // Verify OTP
+    async function verifyOTP() {
+      const otp = Array.from(otpInputs).map(input => input.value).join('');
+      
+      if (otp.length !== 6) {
+        showError(otpError, 'Please enter the complete 6-digit OTP');
+        return;
+      }
+      
+      setLoading(verifyOtpBtn, true);
+      
+      try {
+        const response = await fetch('http://localhost:3001/api/auth/verify-otp', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            phone: `+91${phoneNumber}`,
+            otp: otp,
+            isLogin: isLogin
+          })
+        });
+        
+        const data = await response.json();
+        
+        if (response.ok) {
+          showSuccess(otpSuccess, 'Verification successful!');
+          
+          // Store auth token
+          localStorage.setItem('sewa_auth_token', data.token);
+          localStorage.setItem('sewa_user_phone', `+91${phoneNumber}`);
+          
+          // Redirect to main app
+          setTimeout(() => {
+            window.location.href = 'index.html';
+          }, 1000);
+        } else {
+          showError(otpError, data.error || 'Invalid OTP. Please try again.');
+          // Clear OTP inputs
+          otpInputs.forEach(input => {
+            input.value = '';
+            input.classList.remove('filled');
+          });
+          otpInputs[0].focus();
+        }
+      } catch (error) {
+        showError(otpError, 'Network error. Please try again.');
+      } finally {
+        setLoading(verifyOtpBtn, false);
+      }
+    }
+
+    // OTP input handling
+    function handleOtpInput(e) {
+      const input = e.target;
+      const index = parseInt(input.dataset.index);
+      const value = input.value;
+      
+      // Only allow numbers
+      if (!/^\d$/.test(value)) {
+        input.value = '';
+        return;
+      }
+      
+      input.classList.add('filled');
+      
+      // Move to next input
+      if (value && index < 5) {
+        otpInputs[index + 1].focus();
+      }
+      
+      // Auto-submit when all inputs are filled
+      if (index === 5 && value) {
+        const allFilled = Array.from(otpInputs).every(inp => inp.value);
+        if (allFilled) {
+          verifyOTP();
+        }
+      }
+    }
+
+    // Handle backspace in OTP inputs
+    function handleOtpBackspace(e) {
+      const input = e.target;
+      const index = parseInt(input.dataset.index);
+      
+      if (e.key === 'Backspace' && !input.value && index > 0) {
+        otpInputs[index - 1].focus();
+        otpInputs[index - 1].classList.remove('filled');
+      }
+    }
+
+    // Event listeners
+    phoneForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      sendOTP();
+    });
+
+    otpForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      verifyOTP();
+    });
+
+    // OTP input event listeners
+    otpInputs.forEach(input => {
+      input.addEventListener('input', handleOtpInput);
+      input.addEventListener('keydown', handleOtpBackspace);
+    });
+
+    // Resend OTP
+    resendBtn.addEventListener('click', () => {
+      sendOTP();
+    });
+
+    // Switch between login and register
+    switchBtn.addEventListener('click', () => {
+      isLogin = !isLogin;
+      switchText.textContent = isLogin ? "Don't have an account? " : "Already have an account? ";
+      switchBtn.textContent = isLogin ? "Register" : "Login";
+      
+      // Show/hide registration fields
+      if (isLogin) {
+        registrationFields.style.display = 'none';
+      } else {
+        registrationFields.style.display = 'block';
+      }
+      
+      // Reset form
+      phoneNumberInput.value = '';
+      phoneNumberInput.classList.remove('error', 'success');
+      phoneError.classList.remove('show');
+      
+      // Reset registration fields
+      fullNameInput.value = '';
+      emailInput.value = '';
+      fullNameInput.classList.remove('error', 'success');
+      emailInput.classList.remove('error', 'success');
+      nameError.classList.remove('show');
+      emailError.classList.remove('show');
+      
+      if (currentStep === 2) {
+        prevStep();
+      }
+    });
+
+    // Phone number input formatting
+    phoneNumberInput.addEventListener('input', (e) => {
+      let value = e.target.value.replace(/\D/g, '');
+      if (value.length > 10) {
+        value = value.slice(0, 10);
+      }
+      e.target.value = value;
+    });
+
+    // Splash screen functionality
+    document.addEventListener('DOMContentLoaded', () => {
+      const splashScreen = document.getElementById('splashScreen');
+      
+      // Show splash screen for 3 seconds
+      setTimeout(() => {
+        splashScreen.classList.add('fade-out');
+        
+        // Remove splash screen from DOM after fade animation
+        setTimeout(() => {
+          splashScreen.style.display = 'none';
+        }, 500); // Match the CSS transition duration
+      }, 3000); // 3 seconds
+    });
+
+    // Check if user is already logged in
+    window.addEventListener('load', () => {
+      const token = localStorage.getItem('sewa_auth_token');
+      if (token) {
+        // Verify token is still valid
+        fetch('http://localhost:3001/api/auth/verify-token', {
+          headers: {
+            'Authorization': `Bearer ${token}`
+          }
+        })
+        .then(response => {
+          if (response.ok) {
+            window.location.href = 'index.html';
+          }
+        })
+        .catch(() => {
+          // Token is invalid, stay on login page
+        });
+      }
+    });
+  </script>
+</body>
+</html>
